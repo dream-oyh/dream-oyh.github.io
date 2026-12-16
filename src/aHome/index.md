@@ -6,40 +6,9 @@ cover: /assets/images/Fearless!.png
 
 # 个人简介
 
-<banner />
-
-<countDown target-date="2025-10-01 12:00:00" caption="去厦门"/>
-
-<musicRankList>
-    <musicrank album_cover_url="/images/info/evermore.jpg"
-      album_logo_url="/images/info/evermore.png" :rank="1" :baseColor="{ r: 224, g: 201, b: 175 }" />
-    <musicrank album_cover_url="/images/info/ttpd.jpg"
-      album_logo_url="/images/info/ttpd.png" :rank="2" :baseColor="{ r: 158, g: 149, b: 139 }" />
-    <musicrank album_cover_url="/images/info/lover.jpg"
-      album_logo_url="/images/info/lover.png" :rank="3" />
-    <musicrank album_cover_url="/images/info/melodrama.jpg"
-      album_name="melodrama" :rank="4" :baseColor="{ r:0,g:9,b:53}"/>
-    <musicrank album_cover_url="/images/info/泳池.jpg"
-      album_name="泳池清澈见底" :rank="5" :baseColor="{ r:98,g:129,b:184}"/>
-</musicRankList>
-
-<skillSet />
-
 :tada: 欢迎来到 Forrest 的 blog！
 
 <HopeIcon icon="people"/> 本站点受朋友[绝对值\_x](https://absx.pages.dev/)的启发与指导搭建而成。
-
-::: tip About me
-
-:mortar_board: CSU 交通 -> ZJU 机械博士（在读）
-
-:crystal_ball: 兼顾理性与人文的工科生
-
-:camera: 业余摄影师
-
-:headphones: Swiftie 一枚
-
-:::
 
 ## 建站初心
 
@@ -63,9 +32,9 @@ cover: /assets/images/Fearless!.png
 - `羽毛球` 从初中就开始接受羽毛球的正规训练，但是因为个人身体素质原因，羽毛球顶多算得上业余水平，现在因为学习原因也很少去球场打球，更别提专业的训练了。
 - `围棋` 因为父亲的原因，我对围棋也略知一二，年幼时通过做死活题、摆谱，现在在弈城围棋平台也大概有业余一级的水平。
 - :running: `轮滑` 也是从小就练起的平地花样轮滑，现在只练习完了`E`级动作，由于学业的繁重，大学期间一直处于复健、摆烂、再复健的恶性循环期，但是对于轮滑的热爱不止（大三期间有好几次从铁道学院刷街刷到南校区，在橘子洲大桥上吹风的体验真的很不错！）
-  > 这么看来我会的技能还挺多的，但无疑是陷入泛而不精的陷阱了
+    > 这么看来我会的技能还挺多的，但无疑是陷入泛而不精的陷阱了
 
-## 视频作品
+## 视频作品（本科）
 
 <SiteInfo
   name="《有我》"
