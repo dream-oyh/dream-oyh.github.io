@@ -14,6 +14,7 @@
     "@vuepress/bundler-vite": "2.0.0-rc.24",
     "@vuepress/plugin-register-components": "2.0.0-rc.112",
     "@vuepress/plugin-slimsearch": "2.0.0-rc.112",
+    "@waline/client": "^3.17.0",
     "flowchart.ts": "^3.0.1",
     "katex": "^0.16.22",
     "mermaid": "^10.9.4",
@@ -24,6 +25,8 @@
     "vuepress-theme-hope": "2.0.0-rc.94"
   },
   "dependencies": {
+    "@vuepress/plugin-comment": "2.0.0-rc.20",
+    "@vuepress/plugin-markdown-chart": "2.0.0-rc.112",
     "typed.js": "^2.1.0"
   }
 }

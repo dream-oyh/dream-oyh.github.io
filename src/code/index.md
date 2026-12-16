@@ -9,6 +9,8 @@ tag: index
 
 ## 有关编程
 
+::: details 本科之前
+
 本科在交通院，编程氛围只能说极其差了，甚至有人连 GitHub 是什么都不知道。编程基本是跟的 absx 学的，感谢他每个奇思妙想激励我一步步探索编程世界。2025.06 到浙大继续学习，发现这里的一切和本科相差甚远，大家对代码的理解比我深的多，但是基于本科的自学，我也能勉强和大家交流在一起，很开心，能学到很多新东西。
 
 学习路径：
@@ -19,32 +21,31 @@ tag: index
 - 嵌入式：项目所需，其次本来就有点兴趣，到浙大之后开始系统学
 - 前端（Vue 框架+TypeScript）：到浙大的第一个暑假，趁着周末时间慢慢学的，也是在 absx 激励下想学的
 
-## 正在学习
+:::
+
+- 2026.12.16, skydive的发布把整个具身行业创飞了，回归博客吧！
+- 编程已经被AI卷飞了，再也看不到优雅的代码库了，在自己博客这里维护一方净土吧，参考 [absx](https://absx.pages.dev/)
+
+## 过去的时代
 
 - [python](python.md)
-  - [pytorch](python/pytorch/1pytorch.md)
-  - [爬虫](python/web_crawler.md)
-  - [seaborn](python/Seaborn.md)
-  - [pandas](python/pandas.md)
-  - [websocket](python/websocket.md)
-  - [自建库：LocalAugment](python/LocalAugment.md)
+    - [pytorch](python/pytorch/1pytorch.md)
+    - [爬虫](python/web_crawler.md)
+    - [seaborn](python/Seaborn.md)
+    - [pandas](python/pandas.md)
+    - [websocket](python/websocket.md)
+    - [自建库：LocalAugment](python/LocalAugment.md)
 - [C++](cpp.md)
 - [嵌入式](Arduino/index.md)
 - 前端
-  - [vue](vue.md)
-  - [css](css.md)
-
-## 工具掌握
-
+    - [vue](vue.md)
+    - [css](css.md)
 - [git](git.md)
 - [github](github.md)
 - [latex](latex.md)
 - [docker](docker.md)
 - [VSCode](vscode.md)
 - ~~[vim](vim.md)~~
-
-## 其他仅作了解的工具
-
 - [linux](Linux.md)
 - [shell](shell.md)
 - [服务器](aliyun.md)
