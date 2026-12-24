@@ -12,6 +12,7 @@ import musicRankList from "./components/info/musicRankList.vue";
 import skillSet from "./components/info/skillSet.vue";
 import RecentUpdates from "./components/RecentUpdates.vue";
 import gameTable from "./components/gameTable.vue";
+import paperTable from "./components/paperTable.vue";
 import Blog from "./layouts/Blog.vue";
 export default defineClientConfig({
   enhance: ({ app }) => {
@@ -28,6 +29,7 @@ export default defineClientConfig({
     app.component("skillSet", skillSet);
     app.component("RecentUpdates", RecentUpdates);
     app.component("gameTable", gameTable);
+    app.component("paperTable", paperTable);
   },
   layouts: {
     Blog,

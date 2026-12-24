@@ -1,23 +1,17 @@
----
-icon: diary
----
-
-# Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation
-
 ![caption](/images/pasted-image-20261217-121103-474-b0dbbb.png)
 
-## Keypoints
+### Keypoints
 
-- 把需要交互的物体与视觉背景分开建模（和 [ref](../sim/1.md) 相同的思路啊）
+- 把需要交互的物体与视觉背景分开建模（和 [EmbodiedSmith](#paper-embodied-smith) 相同的思路啊）
 - 提出一个物理参数标定的问题
 - 操作轨迹的生成
 
-### 物理参数标定
+#### 物理参数标定
 
 1. 初始估计。从几何和材料属性推断质量、摩擦系数、阻尼、刚度等，例如根据体积和假设的密度估计质量。
 2. 仿真校准。如果有真实交互视频，就在仿真中复现初始条件和控制输入，尝试不同物理参数，比较模拟运动轨迹与真实运动轨迹，迭代调整。
 
-### 随机化 - 面向简单任务的随机化
+#### 随机化 - 面向简单任务的随机化
 
 - 不同形状、高度、颜色的杯子
 - 不同材质的桌子
@@ -25,7 +19,7 @@ icon: diary
 - 不同杯子和盘子的摆放位置
 - 不同干扰物和光照条件
 
-### Digital Cousins：操作轨迹生成方案
+#### Digital Cousins：操作轨迹生成方案
 
 | 方法 | 作用 |
 |---|---|

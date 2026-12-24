@@ -9,6 +9,13 @@ export default defineUserConfig({
   title: "Forrest blog",
   description: "穿梭于大千世界的普通人",
 
+  pagePatterns: [
+    "**/*.md",
+    "!.vuepress",
+    "!node_modules",
+    "!study/Paper/sim/**/*.md",
+  ],
+
   theme,
 
   plugins: [recentUpdatesPlugin()],

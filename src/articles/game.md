@@ -72,7 +72,7 @@ icon: GamePadyouxishoubing
 
 # 音游
 
-在 absolute_x 的影响下，初中就有稍微玩一点音游，主要是 phigros。arcaea 就玩过几次，没有玩的多深。
+在 absx 的影响下，初中就有稍微玩一点音游，主要是 phigros。arcaea 就玩过几次，没有玩的多深。
 
 ## phigros
 

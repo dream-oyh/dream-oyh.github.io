@@ -19,7 +19,8 @@ export interface TableColumn<T = any> {
 </script>
 
 <script setup lang="ts" generic="T">
-import { computed, onMounted, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { useRoute } from "vuepress/client";
 
 const props = withDefaults(
   defineProps<{
@@ -29,33 +30,91 @@ const props = withDefaults(
     hasDetail?: (row: T) => boolean;
     /** Name column class for accent highlight on expandable rows */
     primaryColumnKey?: string;
+    /** Optional anchor id prefix (e.g. "paper" enables #paper-<rowKey> auto-expand & scroll) */
+    anchorPrefix?: string;
   }>(),
   {
     hasDetail: () => false,
     primaryColumnKey: undefined,
+    anchorPrefix: undefined,
   },
 );
 
+const route = useRoute();
 const tableRef = ref<HTMLTableElement | null>(null);
 const lockedWidths = ref<string[] | null>(null);
 const sortKey = ref<string | null>(null);
 const sortOrder = ref<SortOrder>(null);
 const expandedKeys = ref<Set<string>>(new Set());
 
+const getRowAnchorId = (row: T): string | undefined =>
+  props.anchorPrefix ? `${props.anchorPrefix}-${props.rowKey(row)}` : undefined;
+
+const expandAndScrollToHash = (rawHash: string): void => {
+  if (!props.anchorPrefix || !rawHash) return;
+  const hash = decodeURIComponent(rawHash.replace(/^#/, ""));
+  const prefix = `${props.anchorPrefix}-`;
+  if (!hash.startsWith(prefix)) return;
+
+  const targetRow = props.rows.find((row) => getRowAnchorId(row) === hash);
+  if (!targetRow) return;
+
+  if (isRowExpandable(targetRow)) {
+    const key = props.rowKey(targetRow);
+    if (!expandedKeys.value.has(key)) {
+      const next = new Set(expandedKeys.value);
+      next.add(key);
+      expandedKeys.value = next;
+    }
+  }
+
+  void nextTick(() => {
+    document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+};
+
+const handleAnchorClick = (event: MouseEvent): void => {
+  if (!props.anchorPrefix) return;
+  const target = event.target as HTMLElement | null;
+  const anchor = target?.closest?.("a[href^='#']") as HTMLAnchorElement | null;
+  if (!anchor) return;
+  const href = anchor.getAttribute("href") ?? "";
+  if (href.startsWith(`#${props.anchorPrefix}-`)) {
+    expandAndScrollToHash(href);
+  }
+};
+
 // Auto-measure natural column proportions once on mount, then freeze them as percentages
 // so expanding detail rows never shifts columns and resizing still scales smoothly.
 onMounted(() => {
   const table = tableRef.value;
-  if (!table) return;
-  const headerCells = Array.from(table.querySelectorAll("thead th"));
-  if (!headerCells.length) return;
+  if (table) {
+    const headerCells = Array.from(table.querySelectorAll("thead th"));
+    if (headerCells.length) {
+      const widths = headerCells.map((th) => th.getBoundingClientRect().width);
+      const total = widths.reduce((sum, w) => sum + w, 0);
+      if (total > 0) {
+        lockedWidths.value = widths.map((w) => `${((w / total) * 100).toFixed(2)}%`);
+      }
+    }
+  }
 
-  const widths = headerCells.map((th) => th.getBoundingClientRect().width);
-  const total = widths.reduce((sum, w) => sum + w, 0);
-  if (total > 0) {
-    lockedWidths.value = widths.map((w) => `${((w / total) * 100).toFixed(2)}%`);
+  if (props.anchorPrefix) {
+    expandAndScrollToHash(route.hash || window.location.hash);
+    document.addEventListener("click", handleAnchorClick);
   }
 });
+
+onBeforeUnmount(() => {
+  document.removeEventListener("click", handleAnchorClick);
+});
+
+watch(
+  () => route.hash,
+  (newHash) => {
+    expandAndScrollToHash(newHash);
+  },
+);
 
 const getColWidth = (col: TableColumn<T>, index: number): string | undefined =>
   col.width ?? lockedWidths.value?.[index];
@@ -63,7 +122,14 @@ const getColWidth = (col: TableColumn<T>, index: number): string | undefined =>
 const primaryKey = computed<string>(() => props.primaryColumnKey ?? props.columns[0]?.key ?? "");
 
 const isRowExpandable = (row: T): boolean => props.hasDetail(row);
+const hasAnyExpandable = computed<boolean>(() => props.rows.some((row) => isRowExpandable(row)));
+const hasExpandedRows = computed<boolean>(() => expandedKeys.value.size > 0);
 const isExpanded = (row: T): boolean => expandedKeys.value.has(props.rowKey(row));
+
+const collapseAll = (): void => {
+  if (!expandedKeys.value.size) return;
+  expandedKeys.value = new Set();
+};
 
 const toggleRow = (row: T): void => {
   if (!isRowExpandable(row)) return;
@@ -152,7 +218,19 @@ const formatFallback = (value: unknown): string =>
 </script>
 
 <template>
-  <div class="dt-scroll">
+  <div class="dt-root">
+    <div v-if="hasAnyExpandable" class="dt-toolbar">
+      <button
+        type="button"
+        class="dt-collapse-btn"
+        :disabled="!hasExpandedRows"
+        @click="collapseAll"
+      >
+        全部收起
+      </button>
+    </div>
+
+    <div class="dt-scroll">
     <table ref="tableRef" class="dt-table" :class="{ 'dt-fixed': lockedWidths !== null }">
       <colgroup>
         <col
@@ -204,6 +282,7 @@ const formatFallback = (value: unknown): string =>
       <tbody>
         <template v-for="(row, rowIndex) in sortedRows" :key="rowKey(row)">
           <tr
+            :id="getRowAnchorId(row)"
             :class="{
               'dt-row-odd': rowIndex % 2 === 0,
               'dt-has-detail': isRowExpandable(row),
@@ -235,16 +314,49 @@ const formatFallback = (value: unknown): string =>
         </template>
       </tbody>
     </table>
+    </div>
   </div>
 </template>
 
 <style scoped>
 /* 外观完全沿用主题原生 Markdown 表格，仅保留固定列宽、排序、主题色高亮与对齐规则 */
-.dt-scroll {
+.dt-root {
   position: relative;
   z-index: 1;
-  overflow-x: auto;
   margin: 1rem 0;
+}
+
+.dt-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.35rem;
+}
+
+.dt-collapse-btn {
+  padding: 0.18rem 0.6rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-subtle, var(--vp-c-text));
+  font-size: 0.78rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease, opacity 0.12s ease;
+}
+
+.dt-collapse-btn:not(:disabled):hover {
+  border-color: var(--vp-c-accent);
+  background: var(--vp-c-accent-soft);
+  color: var(--vp-c-accent);
+}
+
+.dt-collapse-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dt-scroll {
+  overflow-x: auto;
 }
 
 .dt-table {
@@ -312,6 +424,7 @@ const formatFallback = (value: unknown): string =>
 .dt-table tbody tr:nth-child(odd) {
   background: transparent !important;
   transition: none !important;
+  scroll-margin-top: calc(var(--navbar-height) + 16px);
 }
 
 .dt-table tbody tr > td {

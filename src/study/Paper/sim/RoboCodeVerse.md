@@ -1,18 +1,10 @@
----
-icon: diary
----
-
-# RoboCodeVerse: Scaling Sim-Verified Articulated Assets as Code for Robot Manipulation
-
-[src](https://arxiv.org/abs/2612.10470)
-
 ![caption](/images/pasted-image-20261217-112012-103-b71a83.png)
 
-## Key point
+### Key point
 
 - 多LLM协作的闭环验证的资产生成管线
 
-### 资产生成
+#### 资产生成
 
 - Planner LLM（Gemini 3.8 Flash）确定组成结构
   | 信息类别    | 具体内容                           |
@@ -36,8 +28,6 @@ icon: diary
   | Gripper Operability | 夹爪能否实际操作可动部件 | 抓不到把手、无法拉开 |
 - 防止 Agent 为了通过测试而破坏资产，拿了另外一个模型（Gemini 4 Argon）去检查本次修改的增量，看看修改是否合理
 
-### 轨迹生成
+#### 轨迹生成
 
-- MimicGen [^1]（待研究）
-
-[^1]: [MimicGen](https://arxiv.org/abs/2310.17596)
+- [MimicGen](https://arxiv.org/abs/2310.17596)（待研究）

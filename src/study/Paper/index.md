@@ -1,5 +1,7 @@
 ---
 icon: diary
+toc:
+  levels: [2, 2]
 ---
 
 # 论文
@@ -35,9 +37,27 @@ icon: diary
 
 > 在jd最后的半个月打算看看仿真的并行
 
-- [EmbodiedSmith: Scaling Embodied Data through Recursive Self-Improvement Flywheel in Simulation](./sim/1.md)
-- [RoboCodeVerse: Scaling Sim-Verified Articulated Assets as Code for Robot Manipulation](./sim/2.md)
-- [Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation](./sim/4.md)
+<paperTable>
+
+<template #embodied-smith>
+
+<!-- @include: ./sim/EmbodiedSmith.md -->
+
+</template>
+
+<template #robo-code-verse>
+
+<!-- @include: ./sim/RoboCodeVerse.md -->
+
+</template>
+
+<template #real2worlds2real>
+
+<!-- @include: ./sim/Real2Worlds2Real.md -->
+
+</template>
+
+</paperTable>
 
 沉淀：
 
