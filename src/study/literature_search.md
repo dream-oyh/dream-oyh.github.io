@@ -1,3 +1,7 @@
+---
+icon: xiangmu
+---
+
 # 高级文献检索
 
 ::: warning
