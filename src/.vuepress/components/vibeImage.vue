@@ -46,7 +46,7 @@ const getAltText = (vnode) => {
 .image-container:hover {
   transform: translateY(-3px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  border: solid 1px #8a56d8;
+  border: solid 1px var(--vp-c-accent-bg);
   overflow: hidden;
 }
 

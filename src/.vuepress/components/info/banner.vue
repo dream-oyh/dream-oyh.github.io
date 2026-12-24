@@ -55,7 +55,7 @@ onUnmounted(() => {
 
 .typer {
   font-family: 'Times New Roman', Times, serif;
-  color: #8a56d8;
+  color: var(--vp-c-accent);
 }
 
 @keyframes typedjsBlink {

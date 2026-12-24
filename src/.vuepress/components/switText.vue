@@ -26,7 +26,7 @@ function toggleText() {
 
   display: inline-block;
 
-  background-color: #8a56d8;
+  background-color: var(--vp-c-accent-bg);
   min-width: 20px;
   font-size: 12px;
   padding: 2px 10px;

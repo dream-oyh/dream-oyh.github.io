@@ -1,8 +1,30 @@
 ---
-Date: 2025-02-26
-icon: keyboard1
-tag: game
+icon: GamePadyouxishoubing
 ---
+
+# 游戏
+
+平常打的游戏主要分布在类银和横版跳跃，平常并不算很有时间玩游戏，所以每个游戏主要还是体验为主，通关后基本就不会再去硬凹最困难的成就了。（除了蔚蓝）
+
+## 类银
+
+<gameTable>
+
+<template #celeste>
+
+- 示例短评（可在 Markdown 里直接写列表、**加粗**、链接等）
+- 通关后还想凹一凹草莓和 B 面
+
+</template>
+
+<template #hollow-knight>
+
+- 示例短评：圣巢的氛围感极强
+- 地图探索和 BOSS 战节奏很舒服
+
+</template>
+
+</gameTable>
 
 # 音游
 

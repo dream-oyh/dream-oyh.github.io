@@ -4,7 +4,7 @@
 //   }
 
 strong {
-  color: #511e9e;
+  color: var(--vp-c-accent);
 }
 
 // a {
@@ -16,10 +16,10 @@ h4 {
 }
 
 em {
-  color: #b07dfc;
+  color: var(--vp-c-accent-hover);
 }
 mark {
-  background-color: #e5d4ff;
+  background-color: var(--vp-c-accent-soft);
 }
 
 blockquote {
@@ -42,7 +42,7 @@ blockquote {
 }
 
 div > .scene {
-  background: linear-gradient(45deg, #6a37a9, #fb7692);
+  background: linear-gradient(45deg, var(--vp-c-accent-bg), #fb7692);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   border-radius: 10px;
   color: #fff;

@@ -49,7 +49,7 @@ const formattedProgress = computed(() => {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    background: #b07dfc;
+    background: var(--vp-c-accent-bg);
     transition: width .6s ease;
     border-radius: 10px;
 }

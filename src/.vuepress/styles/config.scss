@@ -1,4 +1,5 @@
 // you can change config here
-$theme-color: #8a56d8;
+// 第一个为默认主题色，后续为右上角外观菜单中的可选主题色
+$theme-color: #8a56d8, #2196f3, #3eaf7c, #fb9b5f, #f26d6d;
 
 $line-numbers-width: 1.4rem; // 代码块中行号的宽度

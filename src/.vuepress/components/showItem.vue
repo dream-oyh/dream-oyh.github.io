@@ -74,9 +74,9 @@ let Count = computed(() => {
   top: 8px;
   left: 8px;
   opacity: 0.8;
-  background-color: #e5d4ff;
-  color: #8a56d8;
-  border: #8a56d8 1px solid;
+  background-color: var(--vp-c-accent-soft);
+  color: var(--vp-c-accent);
+  border: 1px solid var(--vp-c-accent);
   font-size: 12px;
   padding: 2px 8px;
   border-radius: 12px;
@@ -98,7 +98,7 @@ img {
 
 .container.isExpandable:hover {
   cursor: pointer;
-  border: #8a56d8 1px solid;
+  border: 1px solid var(--vp-c-accent);
 
 }
 
@@ -160,7 +160,7 @@ img {
 .expand-btn {
   margin-left: auto;
   font-size: 12px;
-  color: #8a56d8;
+  color: var(--vp-c-accent);
   border: none;
   z-index: 1;
   background: transparent;
@@ -169,9 +169,9 @@ img {
 .friend-text {
   padding: 3px 8px;
   border-radius: 50px;
-  background-color: #e5d4ff;
-  color: #8a56d8;
-  border: #8a56d8 1px solid;
+  background-color: var(--vp-c-accent-soft);
+  color: var(--vp-c-accent);
+  border: 1px solid var(--vp-c-accent);
   /* font-weight: bolder; */
   font-size: 12px;
   margin: 2px 5px;
