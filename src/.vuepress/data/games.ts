@@ -2,6 +2,14 @@ import type { Game } from "../types/game";
 
 export const gameList: Game[] = [
   {
+    name: "茶杯头",
+    slot: "cuphead",
+    status: "游玩中",
+    category: ["类银","跳跃"],
+    scores: {
+    },
+  },
+  {
     name: "蔚蓝",
     slot: "celeste",
     status: "已完成",
