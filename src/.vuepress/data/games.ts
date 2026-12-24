@@ -61,4 +61,16 @@ export const gameList: Game[] = [
       difficulty: 9.5,
     },
   },
+  {
+    name: "巴别塔圣歌",
+    slot: "tower",
+    status: "已放弃",
+    category: ["知识锁"],
+    scores: {
+      feel: 7,
+      art: 8,
+      narrative: 7,
+      difficulty: 8.5,
+    },
+  },
 ];

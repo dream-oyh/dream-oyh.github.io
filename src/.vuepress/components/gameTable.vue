@@ -9,7 +9,7 @@
       <span
         v-if="row.status"
         class="dt-pill"
-        :class="row.status === '游玩中' ? 'dt-pill--green' : 'dt-pill--accent'"
+        :class="getStatusPillClass(row.status)"
       >{{ row.status }}</span>
       <span v-else>-</span>
     </template>
@@ -27,11 +27,15 @@
     </template>
 
     <template v-for="key in scoreKeys" :key="key" #[`cell-${key}`]="{ row }">
-      {{ formatScore(row.scores?.[key]) }}
+      <span :class="{ 'game-score-low': isLowScore(row.scores?.[key]) }">
+        {{ formatScore(row.scores?.[key]) }}
+      </span>
     </template>
 
     <template #cell-average="{ row }">
-      {{ formatAverage(getAverageScore(row)) }}
+      <span :class="{ 'game-score-low': isLowScore(getAverageScore(row)) }">
+        {{ formatAverage(getAverageScore(row)) }}
+      </span>
     </template>
 
     <template #detail="{ row }">
@@ -166,6 +170,15 @@ const getSlotName = (row: Game): string => row.slot || row.name;
 const getRowKey = (row: Game): string => row.slot || row.name;
 const hasNote = (row: Game): boolean => Boolean(slots[getSlotName(row)]);
 
+const getStatusPillClass = (status: GameStatus): string => {
+  if (status === "游玩中") return "dt-pill--green";
+  if (status === "已放弃") return "dt-pill--red";
+  return "dt-pill--accent";
+};
+
+const isLowScore = (value: number | null | undefined): boolean =>
+  typeof value === "number" && Number.isFinite(value) && value < 6;
+
 const formatScore = (value: number | undefined): string =>
   typeof value === "number" && Number.isFinite(value) ? String(value) : "-";
 
@@ -177,3 +190,14 @@ const filteredRows = computed<Game[]>(() =>
   }),
 );
 </script>
+
+<style scoped>
+.game-score-low {
+  color: #dc2626;
+  font-weight: 500;
+}
+
+[data-theme="dark"] .game-score-low {
+  color: #f87171;
+}
+</style>

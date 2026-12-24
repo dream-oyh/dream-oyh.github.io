@@ -1,5 +1,5 @@
 /** 游戏进程列表：在这里统一增删改 */
-export const GAME_STATUSES = ["游玩中", "已完成"] as const;
+export const GAME_STATUSES = ["游玩中", "已完成", "已放弃"] as const;
 export type GameStatus = (typeof GAME_STATUSES)[number];
 
 /** 游戏类别列表：在这里统一增删改 */
