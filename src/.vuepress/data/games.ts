@@ -32,7 +32,7 @@ export const gameList: Game[] = [
     category: ["类银"],
     scores: {
       feel: 8.5,
-      art: 7,
+      art: 8.3,
       narrative: 9,
       difficulty: 9.5,
     },
@@ -40,9 +40,12 @@ export const gameList: Game[] = [
   {
     name: "星际拓荒",
     slot: "outer-wild",
-    status: "游玩中",
+    status: "已完成",
     category: ["知识锁"],
     scores: {
+      art: 8,
+      narrative: 10,
+      difficulty: 8,
     },
   },
   {
