@@ -38,7 +38,7 @@ const selectedValue = computed({
 .filter {
   border-style: solid;
   border-width: 2px;
-  border-color: #6c3ab8;
+  border-color: var(--vp-c-accent);
   padding: 5px 15px 5px 15px;
   border-radius: 1000px;
   position: relative;

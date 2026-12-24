@@ -11,8 +11,6 @@ export type Book = {
     start: string;
     end?: string;
   };
-  // 封面
-  cover: string;
   // 标签
   tag?: string[];
 };

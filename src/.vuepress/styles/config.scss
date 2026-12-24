@@ -1,5 +1,11 @@
 // you can change config here
 // 第一个为默认主题色，后续为右上角外观菜单中的可选主题色
-$theme-color: #8a56d8, #2196f3, #3eaf7c, #fb9b5f, #f26d6d;
+// 使用 light/dark map 写法，vuepress-theme-hope 才会为暗色模式生成更亮的主题色变体
+$theme-color:
+  (light: #8a56d8, dark: #8a56d8),
+  (light: #2196f3, dark: #2196f3),
+  (light: #3eaf7c, dark: #3eaf7c),
+  (light: #fb9b5f, dark: #fb9b5f),
+  (light: #f26d6d, dark: #f26d6d);
 
 $line-numbers-width: 1.4rem; // 代码块中行号的宽度

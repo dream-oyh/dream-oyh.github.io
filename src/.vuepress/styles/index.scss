@@ -23,8 +23,13 @@ mark {
 }
 
 blockquote {
-  background-color: rgb(236, 244, 250, 0.7);
+  background-color: rgba(236, 244, 250, 0.7);
   padding: 15px 20px;
+}
+
+[data-theme="dark"] blockquote {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--vp-c-text-subtle);
 }
 
 .rov_mortor_mapping_img {
