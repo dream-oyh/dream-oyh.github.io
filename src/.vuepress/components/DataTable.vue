@@ -19,7 +19,7 @@ export interface TableColumn<T = any> {
 </script>
 
 <script setup lang="ts" generic="T">
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 
 const props = withDefaults(
   defineProps<{
@@ -36,9 +36,29 @@ const props = withDefaults(
   },
 );
 
+const tableRef = ref<HTMLTableElement | null>(null);
+const lockedWidths = ref<string[] | null>(null);
 const sortKey = ref<string | null>(null);
 const sortOrder = ref<SortOrder>(null);
 const expandedKeys = ref<Set<string>>(new Set());
+
+// Auto-measure natural column proportions once on mount, then freeze them as percentages
+// so expanding detail rows never shifts columns and resizing still scales smoothly.
+onMounted(() => {
+  const table = tableRef.value;
+  if (!table) return;
+  const headerCells = Array.from(table.querySelectorAll("thead th"));
+  if (!headerCells.length) return;
+
+  const widths = headerCells.map((th) => th.getBoundingClientRect().width);
+  const total = widths.reduce((sum, w) => sum + w, 0);
+  if (total > 0) {
+    lockedWidths.value = widths.map((w) => `${((w / total) * 100).toFixed(2)}%`);
+  }
+});
+
+const getColWidth = (col: TableColumn<T>, index: number): string | undefined =>
+  col.width ?? lockedWidths.value?.[index];
 
 const primaryKey = computed<string>(() => props.primaryColumnKey ?? props.columns[0]?.key ?? "");
 
@@ -78,10 +98,8 @@ const toggleSort = (col: TableColumn<T>): void => {
   }
 };
 
-const getSortIcon = (key: string): string => {
-  if (sortKey.value !== key || !sortOrder.value) return "↕";
-  return sortOrder.value === "asc" ? "↑" : "↓";
-};
+const isSortAsc = (key: string): boolean => sortKey.value === key && sortOrder.value === "asc";
+const isSortDesc = (key: string): boolean => sortKey.value === key && sortOrder.value === "desc";
 
 const getAriaSort = (key: string): "ascending" | "descending" | "none" => {
   if (sortKey.value !== key || !sortOrder.value) return "none";
@@ -135,9 +153,13 @@ const formatFallback = (value: unknown): string =>
 
 <template>
   <div class="dt-scroll">
-    <table class="dt-table">
+    <table ref="tableRef" class="dt-table" :class="{ 'dt-fixed': lockedWidths !== null }">
       <colgroup>
-        <col v-for="col in columns" :key="col.key" :style="col.width ? { width: col.width } : undefined" />
+        <col
+          v-for="(col, index) in columns"
+          :key="col.key"
+          :style="getColWidth(col, index) ? { width: getColWidth(col, index) } : undefined"
+        />
       </colgroup>
 
       <thead>
@@ -152,15 +174,41 @@ const formatFallback = (value: unknown): string =>
             :aria-sort="col.sortable ? getAriaSort(col.key) : undefined"
             @click="col.sortable && toggleSort(col)"
           >
-            {{ col.label }}<span v-if="col.sortable" class="dt-sort-icon" aria-hidden="true">{{ getSortIcon(col.key) }}</span>
+            <span class="dt-th-inner">
+              <span>{{ col.label }}</span>
+              <span v-if="col.sortable" class="dt-sort-icons" aria-hidden="true">
+                <svg
+                  class="dt-sort-arrow"
+                  :class="{ 'is-on': isSortAsc(col.key) }"
+                  viewBox="0 0 10 6"
+                  width="8"
+                  height="5"
+                >
+                  <path d="M5 0.5L9.2 5.2H0.8L5 0.5Z" fill="currentColor" />
+                </svg>
+                <svg
+                  class="dt-sort-arrow"
+                  :class="{ 'is-on': isSortDesc(col.key) }"
+                  viewBox="0 0 10 6"
+                  width="8"
+                  height="5"
+                >
+                  <path d="M5 5.5L0.8 0.8H9.2L5 5.5Z" fill="currentColor" />
+                </svg>
+              </span>
+            </span>
           </th>
         </tr>
       </thead>
 
       <tbody>
-        <template v-for="row in sortedRows" :key="rowKey(row)">
+        <template v-for="(row, rowIndex) in sortedRows" :key="rowKey(row)">
           <tr
-            :class="{ 'dt-has-detail': isRowExpandable(row), 'dt-expanded': isExpanded(row) }"
+            :class="{
+              'dt-row-odd': rowIndex % 2 === 0,
+              'dt-has-detail': isRowExpandable(row),
+              'dt-expanded': isExpanded(row),
+            }"
             @click="toggleRow(row)"
           >
             <td
@@ -193,6 +241,8 @@ const formatFallback = (value: unknown): string =>
 <style scoped>
 /* 外观完全沿用主题原生 Markdown 表格，仅保留固定列宽、排序、主题色高亮与对齐规则 */
 .dt-scroll {
+  position: relative;
+  z-index: 1;
   overflow-x: auto;
   margin: 1rem 0;
 }
@@ -202,6 +252,10 @@ const formatFallback = (value: unknown): string =>
   width: 100%;
   min-width: 560px;
   margin: 0;
+  table-layout: auto;
+}
+
+.dt-table.dt-fixed {
   table-layout: fixed;
 }
 
@@ -227,31 +281,63 @@ const formatFallback = (value: unknown): string =>
   color: var(--vp-c-accent, inherit);
 }
 
-.dt-sort-icon {
-  margin-left: 0.25rem;
-  font-size: 0.8em;
-  opacity: 0.55;
+.dt-th-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
-.dt-sortable.dt-active .dt-sort-icon {
+.dt-sort-icons {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  line-height: 0;
+}
+
+.dt-sort-arrow {
+  display: block;
+  color: var(--vp-c-text-mute, currentColor);
+  opacity: 0.35;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.dt-sort-arrow.is-on {
+  color: var(--vp-c-accent);
   opacity: 1;
 }
 
-.dt-has-detail {
-  cursor: pointer;
-  transition: background-color 0.15s ease;
+/* 斑马纹按数据行索引固定（不受展开行影响），悬浮通过 inset box-shadow 均匀叠加在斑马纹之上 */
+.dt-table tbody tr,
+.dt-table tbody tr:nth-child(odd) {
+  background: transparent !important;
+  transition: none !important;
 }
 
-.dt-has-detail .dt-primary-cell {
+.dt-table tbody tr > td {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 9999px transparent;
+  transition: box-shadow 0.08s ease, color 0.08s ease;
+}
+
+.dt-table tbody tr.dt-row-odd > td {
+  background-color: var(--vp-c-bg-alt, #f6f8fa);
+}
+
+.dt-table tbody tr.dt-has-detail {
+  cursor: pointer;
+}
+
+.dt-table tbody tr.dt-has-detail .dt-primary-cell {
   color: var(--vp-c-accent);
 }
 
-.dt-has-detail:hover,
-.dt-has-detail.dt-expanded {
-  background-color: var(--vp-c-accent-soft, rgba(138, 86, 216, 0.1));
+.dt-table tbody tr.dt-has-detail:hover > td,
+.dt-table tbody tr.dt-has-detail.dt-expanded > td {
+  box-shadow: inset 0 0 0 9999px var(--vp-c-accent-soft, rgba(138, 86, 216, 0.12));
 }
 
-.dt-has-detail:hover td {
+.dt-table tbody tr.dt-has-detail:hover > td {
   color: var(--vp-c-accent);
 }
 
@@ -321,6 +407,46 @@ const formatFallback = (value: unknown): string =>
 [data-theme="dark"] .dt-pill--red {
   background-color: rgba(248, 113, 113, 0.16);
   color: #f87171;
+}
+
+.dt-pill--teal {
+  background-color: rgba(20, 184, 166, 0.15);
+  color: #0f766e;
+}
+
+[data-theme="dark"] .dt-pill--teal {
+  background-color: rgba(45, 212, 191, 0.16);
+  color: #2dd4bf;
+}
+
+.dt-pill--amber {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #b45309;
+}
+
+[data-theme="dark"] .dt-pill--amber {
+  background-color: rgba(251, 191, 36, 0.16);
+  color: #fbbf24;
+}
+
+.dt-pill--pink {
+  background-color: rgba(236, 72, 153, 0.14);
+  color: #be185d;
+}
+
+[data-theme="dark"] .dt-pill--pink {
+  background-color: rgba(244, 114, 182, 0.16);
+  color: #f472b6;
+}
+
+.dt-pill--indigo {
+  background-color: rgba(99, 102, 241, 0.14);
+  color: #4338ca;
+}
+
+[data-theme="dark"] .dt-pill--indigo {
+  background-color: rgba(129, 140, 248, 0.18);
+  color: #a5b4fc;
 }
 
 .dt-pill--accent {

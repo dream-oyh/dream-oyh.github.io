@@ -58,7 +58,7 @@ const getValidStart = (book: Book): string => {
 };
 
 const columns: TableColumn<Book>[] = [
-  { key: "name", label: "名字", align: "left", sortable: false, width: "36%" },
+  { key: "name", label: "名字", align: "left", sortable: false },
   {
     key: "status",
     label: "状态",
@@ -66,7 +66,6 @@ const columns: TableColumn<Book>[] = [
     sortable: true,
     sortType: "string",
     defaultOrder: "asc",
-    width: "12%",
     sortValue: (row) => row.status,
   },
   {
@@ -76,7 +75,6 @@ const columns: TableColumn<Book>[] = [
     sortable: true,
     sortType: "number",
     defaultOrder: "desc",
-    width: "18%",
     sortValue: (row) => (row.stars > 0 ? row.stars : null),
   },
   {
@@ -86,7 +84,6 @@ const columns: TableColumn<Book>[] = [
     sortable: true,
     sortType: "date",
     defaultOrder: "desc",
-    width: "34%",
     sortValue: (row) => getValidStart(row),
   },
 ];

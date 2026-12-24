@@ -25,4 +25,36 @@ export const gameList: Game[] = [
       difficulty: 8,
     },
   },
+  {
+    name: "丝之歌",
+    slot: "silksong",
+    status: "已完成",
+    category: ["类银"],
+    scores: {
+      feel: 8.5,
+      art: 7,
+      narrative: 9,
+      difficulty: 9.5,
+    },
+  },
+  {
+    name: "星际拓荒",
+    slot: "outer-wild",
+    status: "游玩中",
+    category: ["知识锁"],
+    scores: {
+    },
+  },
+  {
+    name: "动物井",
+    slot: "animal-well",
+    status: "已完成",
+    category: ["知识锁"],
+    scores: {
+      feel: 8,
+      art: 6.5,
+      narrative: 10,
+      difficulty: 9.5,
+    },
+  },
 ];

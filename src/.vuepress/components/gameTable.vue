@@ -16,13 +16,22 @@
 
     <template #cell-category="{ row }">
       <span v-if="getCategories(row).length" class="dt-pill-group">
-        <span v-for="cat in getCategories(row)" :key="cat" class="dt-pill dt-pill--neutral">{{ cat }}</span>
+        <span
+          v-for="cat in getCategories(row)"
+          :key="cat"
+          class="dt-pill"
+          :class="getCategoryPillClass(cat)"
+        >{{ cat }}</span>
       </span>
       <span v-else>-</span>
     </template>
 
     <template v-for="key in scoreKeys" :key="key" #[`cell-${key}`]="{ row }">
       {{ formatScore(row.scores?.[key]) }}
+    </template>
+
+    <template #cell-average="{ row }">
+      {{ formatAverage(getAverageScore(row)) }}
     </template>
 
     <template #detail="{ row }">
@@ -34,7 +43,7 @@
 <script setup lang="ts">
 import { computed, useSlots } from "vue";
 import { gameList } from "../data/games";
-import type { Game, GameCategory, GameScores, GameStatus } from "../types/game";
+import { GAME_CATEGORIES, type Game, type GameCategory, type GameScores, type GameStatus } from "../types/game";
 import DataTable, { type TableColumn } from "./DataTable.vue";
 
 const props = withDefaults(
@@ -51,6 +60,23 @@ const props = withDefaults(
 );
 
 const scoreKeys: (keyof GameScores)[] = ["feel", "art", "narrative", "difficulty"];
+const averageKeys: (keyof GameScores)[] = ["feel", "art", "narrative"];
+
+const CATEGORY_PILL_CLASSES = [
+  "dt-pill--teal",
+  "dt-pill--blue",
+  "dt-pill--red",
+  "dt-pill--green",
+  "dt-pill--amber",
+  "dt-pill--pink",
+  "dt-pill--indigo",
+] as const;
+
+const getCategoryPillClass = (cat: GameCategory): string => {
+  const index = GAME_CATEGORIES.indexOf(cat);
+  if (index === -1) return "dt-pill--neutral";
+  return CATEGORY_PILL_CLASSES[index % CATEGORY_PILL_CLASSES.length];
+};
 
 const getCategories = (row: Game): GameCategory[] => {
   if (!row.category) return [];
@@ -58,7 +84,7 @@ const getCategories = (row: Game): GameCategory[] => {
 };
 
 const columns: TableColumn<Game>[] = [
-  { key: "name", label: "游戏名", align: "left", sortable: false, width: "22%" },
+  { key: "name", label: "游戏名", align: "left", sortable: false },
   {
     key: "status",
     label: "进程",
@@ -66,7 +92,6 @@ const columns: TableColumn<Game>[] = [
     sortable: true,
     sortType: "string",
     defaultOrder: "asc",
-    width: "12%",
     sortValue: (row) => row.status,
   },
   {
@@ -76,17 +101,15 @@ const columns: TableColumn<Game>[] = [
     sortable: true,
     sortType: "string",
     defaultOrder: "asc",
-    width: "16%",
     sortValue: (row) => getCategories(row).join("/"),
   },
   {
     key: "feel",
-    label: "操作手感",
+    label: "手感",
     align: "center",
     sortable: true,
     sortType: "number",
     defaultOrder: "desc",
-    width: "14%",
     sortValue: (row) => row.scores?.feel,
   },
   {
@@ -96,7 +119,6 @@ const columns: TableColumn<Game>[] = [
     sortable: true,
     sortType: "number",
     defaultOrder: "desc",
-    width: "12%",
     sortValue: (row) => row.scores?.art,
   },
   {
@@ -106,8 +128,16 @@ const columns: TableColumn<Game>[] = [
     sortable: true,
     sortType: "number",
     defaultOrder: "desc",
-    width: "12%",
     sortValue: (row) => row.scores?.narrative,
+  },
+  {
+    key: "average",
+    label: "均分",
+    align: "center",
+    sortable: true,
+    sortType: "number",
+    defaultOrder: "desc",
+    sortValue: (row) => getAverageScore(row),
   },
   {
     key: "difficulty",
@@ -116,10 +146,20 @@ const columns: TableColumn<Game>[] = [
     sortable: true,
     sortType: "number",
     defaultOrder: "desc",
-    width: "12%",
     sortValue: (row) => row.scores?.difficulty,
   },
 ];
+
+const getAverageScore = (row: Game): number | null => {
+  const valid = averageKeys
+    .map((key) => row.scores?.[key])
+    .filter((v): v is number => typeof v === "number" && Number.isFinite(v));
+  if (!valid.length) return null;
+  return valid.reduce((sum, v) => sum + v, 0) / valid.length;
+};
+
+const formatAverage = (value: number | null): string =>
+  value === null ? "-" : value.toFixed(1);
 
 const slots = useSlots();
 const getSlotName = (row: Game): string => row.slot || row.name;
