@@ -10,6 +10,8 @@ import banner from "./components/info/banner.vue";
 import musicrank from "./components/info/musicrank.vue";
 import musicRankList from "./components/info/musicRankList.vue";
 import skillSet from "./components/info/skillSet.vue";
+import RecentUpdates from "./components/RecentUpdates.vue";
+import Blog from "./layouts/Blog.vue";
 export default defineClientConfig({
   enhance: ({ app }) => {
     app.component("Progress", Progress);
@@ -23,5 +25,9 @@ export default defineClientConfig({
     app.component("musicrank", musicrank);
     app.component("musicRankList", musicRankList);
     app.component("skillSet", skillSet);
+    app.component("RecentUpdates", RecentUpdates);
+  },
+  layouts: {
+    Blog,
   },
 });

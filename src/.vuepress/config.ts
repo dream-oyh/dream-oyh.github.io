@@ -1,5 +1,6 @@
 import { defineUserConfig } from "vuepress";
 import theme from "./theme.js";
+import { recentUpdatesPlugin } from "./plugins/recentUpdates.js";
 
 export default defineUserConfig({
   base: "/",
@@ -9,6 +10,8 @@ export default defineUserConfig({
   description: "穿梭于大千世界的普通人",
 
   theme,
+
+  plugins: [recentUpdatesPlugin()],
 
   // 和 PWA 一起启用
   // shouldPrefetch: false,
