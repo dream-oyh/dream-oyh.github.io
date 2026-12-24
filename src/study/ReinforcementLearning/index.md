@@ -18,7 +18,7 @@ icon: code
 
 ## 基础概念
 
-> 为突出强调概念名词，紫色按钮是可通过点击转换中英文翻译的，<switText text1="like this" text2="像这样"/>
+> 为突出强调概念名词，这些按钮是可通过点击转换中英文翻译的，<switText text1="like this" text2="像这样"/>
 
 - <switText text1="state" text2="状态"/> agent 在环境中的状态，RL 中最关键的一个量，需要根据实际情况自己确定。所有状态放在一起就是状态空间，$\mathcal{S}=\{s_i\}$
 - <switText text1="action" text2="行动"/> agent 在每一个状态都可能有一系列可能的行为，所有可能行为构成行为空间，$\mathcal{A}(s_i)=\{a_i\}$

@@ -23,10 +23,7 @@ tag: index
 
 :::
 
-- 2026.12.16, skydive的发布把整个具身行业创飞了，回归博客吧！
-- 编程已经被AI卷飞了，再也看不到优雅的代码库了
-
-## 过去的时代
+::: details 前 AI 时代
 
 - [python](python.md)
     - [pytorch](python/pytorch/1pytorch.md)
@@ -50,8 +47,13 @@ tag: index
 - [shell](shell.md)
 - [服务器](aliyun.md)
 
+:::
+
+- 2026.12.16, skydive的发布把整个具身行业创飞了，AI 让人不得以为人，于是还是回归博客吧！
+- 编程已经被 AI 卷飞了，再也看不到优雅的代码库了
+
 ## 代码编辑器
 
-all in <HopeIcon icon="vscode"/> VSCode
+all in VSCode
 
 > 抛弃 matlab 很大一部分原因也在于此，MATLAB 没法完全集成进 VSCode，其自带的 editor 的体验又尤其得糟糕。
