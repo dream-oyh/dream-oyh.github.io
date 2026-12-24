@@ -43,6 +43,7 @@ export const gameList: Game[] = [
     status: "已完成",
     category: ["知识锁"],
     scores: {
+      feel: 8,
       art: 8,
       narrative: 10,
       difficulty: 8,
