@@ -7,6 +7,8 @@ icon: css
 
 我没有系统学过 css，是在 Vue 的开发中摸打滚爬地学着 css 写法的，也是学的最基础的 css，没有学太多其他写法。
 
+<!-- more -->
+
 ## 容器基础属性设置
 
 - <switText text1="background-color" text2="背景颜色"/>

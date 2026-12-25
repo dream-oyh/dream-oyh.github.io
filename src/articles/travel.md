@@ -1,11 +1,14 @@
 ---
 Date: 2025-07-28
 icon: xialingying
+excerpt: <p>记录有史以来的旅行足迹</p>
 ---
 
 # 旅行
 
 记录<switText text1="有史以来" text2="有记录以来"/>的旅行足迹
+
+<!-- more -->
 
 <travelGrid>
 

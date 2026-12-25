@@ -9,6 +9,8 @@ icon: code
 
 参考教程：[西湖大学 赵世钰 - 强化学习的数学原理](https://www.bilibili.com/video/BV1sd4y167NS)
 
+<!-- more -->
+
 ::: tip 一些学习经验
 
 - <switText text1="matrix form" text2="矩阵形式"/>的公式方便用于理论分析，而<switText text1="element-wise form" text2="分量形式"/>便于编程实现
