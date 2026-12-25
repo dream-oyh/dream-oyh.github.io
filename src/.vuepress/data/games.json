@@ -55,13 +55,14 @@
     "slot": "outer-wild",
     "status": "已完成",
     "category": [
-      "知识锁"
+      "知识锁",
+      "双人"
     ],
     "scores": {
       "feel": 8,
-      "art": 8,
-      "narrative": 10,
-      "difficulty": 8
+      "art": 10,
+      "narrative": 1,
+      "difficulty": 7.5
     }
   },
   {

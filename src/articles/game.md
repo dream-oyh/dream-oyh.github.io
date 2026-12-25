@@ -47,11 +47,10 @@ icon: GamePadyouxishoubing
 
 <template #outer-wild>
 
-- 知识锁游戏的神，没有平替啊！
-- 游戏美术和交互都很朴素，但是当线索一点点理通指向谜底的时候很爽
-- 美术上很喜欢宇宙的场景和最后的激光，所以给了还算比较高的分
-- 黑棘星的安康鱼建模太吓人了……第一次去的时候也不知道机制，给吓到了
-- 可以下一个 [mod manager](https://outerwildsmods.com/mod-manager/)，安装 `Quantum Space Buddies` 模组双人游玩，一个人探索宇宙太孤独了……
+- 整个宇宙为我绽放！！！！神作，美术和叙事都打满吧（粗糙设计，但是靠知识锁把整个美学体系撑起来了，有机会继续和朋友一起探索DLC！）
+- 和朋友一起周末忙里偷闲玩完的，两个人一起探索宇宙安心很多，一个人探索太孤独了……自己玩的时候去碎空星走了两遭就觉得很无力玩不下去了，但是有朋友一起玩就不大一样
+- 题外话：黑棘星的安康鱼建模太吓人了……第一次去的时候也不知道机制，给吓到了
+- 双人游玩方法：下载 [mod manager](https://outerwildsmods.com/mod-manager/)，安装 `Quantum Space Buddies` 模组
 
 </template>
 
