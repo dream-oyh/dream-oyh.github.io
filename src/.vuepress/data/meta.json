@@ -1,0 +1,21 @@
+{
+  "gameStatuses": [
+    "游玩中",
+    "已完成",
+    "已放弃"
+  ],
+  "gameCategories": [
+    "类银",
+    "跳跃",
+    "魂类",
+    "休闲",
+    "肉鸽",
+    "双人",
+    "知识锁"
+  ],
+  "bookStatuses": [
+    "read",
+    "reading",
+    "dropped"
+  ]
+}

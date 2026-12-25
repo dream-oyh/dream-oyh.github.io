@@ -1,0 +1,17 @@
+[
+  {
+    "name": "The Great Divide",
+    "slot": "the-great-divide",
+    "artist": "Noah Kahan",
+    "scores": {
+      "melody": 8.7,
+      "production": 9.5,
+      "narrative": 9.3,
+      "vibe": 9.5
+    },
+    "tags": [
+      "夏日",
+      "友情"
+    ]
+  }
+]

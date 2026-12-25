@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Anything",
+    "slot": "anything",
+    "album": "Anything-EP",
+    "artist": "Phoebe Bridgers",
+    "scores": {
+      "melody": 8.2,
+      "production": 8.5,
+      "narrative": 8,
+      "vibe": 9.2
+    },
+    "tags": [
+      "爱情"
+    ]
+  },
+  {
+    "name": "cigarette smoke (live)",
+    "slot": "cigarette-smoke",
+    "album": "you seem pretty sad for a girl so in love",
+    "artist": "Olivia Rodrigo",
+    "scores": {
+      "melody": 9,
+      "production": 10,
+      "narrative": 9.3,
+      "vibe": 10
+    },
+    "tags": [
+      "现场",
+      "分手"
+    ]
+  },
+  {
+    "name": "Ending of August",
+    "slot": "ending-of-august",
+    "album": "the Great Divide",
+    "artist": "Noah Kahan",
+    "scores": {
+      "melody": 9,
+      "production": 10,
+      "narrative": 9.2,
+      "vibe": 9.8
+    },
+    "tags": [
+      "民谣",
+      "夏日"
+    ]
+  }
+]
