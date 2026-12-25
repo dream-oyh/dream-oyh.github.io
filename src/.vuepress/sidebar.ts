@@ -127,7 +127,7 @@ export default sidebar({
     ],
     "/credit/": ["index.md"],
     "/blog/": ["index.md", "log.md", "vuepress.md", "spots.md"],
-    "/study/": ["/study/DataStructure/", "/study/Algorithm/", "/study/ReinforcementLearning/", "proxy.md", "rov.md", "ros.md", "/study/Paper/"],
+    "/study/": ["/study/DataStructure/", "/study/Algorithm/", "RL.md", "proxy.md", "rov.md", "ros.md", "/study/Paper/"],
     "/study/Algorithm/": [
         {
             text: "算法学习",
@@ -137,5 +137,4 @@ export default sidebar({
         },
     ],
     "/study/DataStructure/": ["linked_list.md", "stack.md", "queue.md", "tree.md", "graph.md", "HashTable.md", "Heap.md"],
-    "/study/ReinforcementLearning/": ["index.md"],
 });
