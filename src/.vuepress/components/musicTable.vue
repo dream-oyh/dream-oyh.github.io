@@ -64,12 +64,6 @@ const slots = useSlots();
 const getSlotName = (row: T): string => row.slot || row.name;
 const getRowKey = (row: T): string => row.slot || row.name;
 const hasNote = (row: T): boolean => Boolean(slots[getSlotName(row)]);
-
-const isLowScore = (value: number | undefined): boolean =>
-  typeof value === "number" && Number.isFinite(value) && value < 6;
-
-const formatScore = (value: number | undefined): string =>
-  typeof value === "number" && Number.isFinite(value) ? String(value) : "-";
 </script>
 
 <template>
@@ -88,12 +82,6 @@ const formatScore = (value: number | undefined): string =>
       {{ row.album && row.album !== "-" ? row.album : "-" }}
     </template>
 
-    <template v-for="key in MUSIC_SCORE_KEYS" :key="key" #[`cell-${key}`]="{ row }">
-      <span :class="{ 'music-score-low': isLowScore(row.scores?.[key]) }">
-        {{ formatScore(row.scores?.[key]) }}
-      </span>
-    </template>
-
     <template #detail="{ row }">
       <div v-if="row.tags?.length" class="music-tag-list">
         <span v-for="tag in row.tags" :key="tag" class="dt-pill dt-pill--accent">#{{ tag }}</span>
@@ -106,15 +94,6 @@ const formatScore = (value: number | undefined): string =>
 </template>
 
 <style scoped>
-.music-score-low {
-  color: #dc2626;
-  font-weight: 500;
-}
-
-[data-theme="dark"] .music-score-low {
-  color: #f87171;
-}
-
 .music-tag-list {
   display: flex;
   flex-wrap: wrap;

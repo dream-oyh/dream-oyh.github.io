@@ -22,16 +22,6 @@ mark {
   background-color: var(--vp-c-accent-soft);
 }
 
-blockquote {
-  background-color: rgba(236, 244, 250, 0.7);
-  padding: 15px 20px;
-}
-
-[data-theme="dark"] blockquote {
-  background-color: rgba(255, 255, 255, 0.06);
-  color: var(--vp-c-text-subtle);
-}
-
 .rov_mortor_mapping_img {
   width: 200px;
   height: 200px;

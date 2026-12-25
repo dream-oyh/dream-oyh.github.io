@@ -26,18 +26,6 @@
       <span v-else>-</span>
     </template>
 
-    <template v-for="key in scoreKeys" :key="key" #[`cell-${key}`]="{ row }">
-      <span :class="{ 'game-score-low': isLowScore(row.scores?.[key]) }">
-        {{ formatScore(row.scores?.[key]) }}
-      </span>
-    </template>
-
-    <template #cell-average="{ row }">
-      <span :class="{ 'game-score-low': isLowScore(getAverageScore(row)) }">
-        {{ formatAverage(getAverageScore(row)) }}
-      </span>
-    </template>
-
     <template #detail="{ row }">
       <slot :name="getSlotName(row)">暂无评价</slot>
     </template>
@@ -63,8 +51,13 @@ const props = withDefaults(
   },
 );
 
-const scoreKeys: (keyof GameScores)[] = ["feel", "art", "narrative", "difficulty"];
 const averageKeys: (keyof GameScores)[] = ["feel", "art", "narrative"];
+
+const getStatusPillClass = (status: GameStatus): string => {
+  if (status === "游玩中") return "dt-pill--green";
+  if (status === "已放弃") return "dt-pill--red";
+  return "dt-pill--accent";
+};
 
 const CATEGORY_PILL_CLASSES = [
   "dt-pill--teal",
@@ -142,6 +135,7 @@ const columns: TableColumn<Game>[] = [
     sortType: "number",
     defaultOrder: "desc",
     sortValue: (row) => getAverageScore(row),
+    format: (value) => Number(value).toFixed(1),
   },
   {
     key: "difficulty",
@@ -162,25 +156,10 @@ const getAverageScore = (row: Game): number | null => {
   return valid.reduce((sum, v) => sum + v, 0) / valid.length;
 };
 
-const formatAverage = (value: number | null): string =>
-  value === null ? "-" : value.toFixed(1);
-
 const slots = useSlots();
 const getSlotName = (row: Game): string => row.slot || row.name;
 const getRowKey = (row: Game): string => row.slot || row.name;
 const hasNote = (row: Game): boolean => Boolean(slots[getSlotName(row)]);
-
-const getStatusPillClass = (status: GameStatus): string => {
-  if (status === "游玩中") return "dt-pill--green";
-  if (status === "已放弃") return "dt-pill--red";
-  return "dt-pill--accent";
-};
-
-const isLowScore = (value: number | null | undefined): boolean =>
-  typeof value === "number" && Number.isFinite(value) && value < 6;
-
-const formatScore = (value: number | undefined): string =>
-  typeof value === "number" && Number.isFinite(value) ? String(value) : "-";
 
 const filteredRows = computed<Game[]>(() =>
   props.games.filter((g) => {
@@ -190,14 +169,3 @@ const filteredRows = computed<Game[]>(() =>
   }),
 );
 </script>
-
-<style scoped>
-.game-score-low {
-  color: #dc2626;
-  font-weight: 500;
-}
-
-[data-theme="dark"] .game-score-low {
-  color: #f87171;
-}
-</style>

@@ -5,7 +5,7 @@ category: 推荐
 tag: 文章
 ---
 
-# 软件汇总
+# 软件
 
 ## Windows
 

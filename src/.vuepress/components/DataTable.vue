@@ -11,6 +11,12 @@ export interface TableColumn<T = any> {
   defaultOrder?: "asc" | "desc";
   /** Return the raw value used for sorting (null/undefined/"" always sinks to bottom) */
   sortValue?: (row: T) => number | string | null | undefined;
+  /** Optional value used for default cell display (defaults to sortValue or row[key]) */
+  displayValue?: (row: T) => unknown;
+  /** Optional formatter for default cell display */
+  format?: (value: number | string) => string;
+  /** Highlight numeric score cells (< 6 red, >= 10 bold). Defaults to true when sortType is "number". */
+  highlightScore?: boolean;
   /** Optional fixed column width (e.g. "28%" or "90px") used with table-layout: fixed */
   width?: string;
   /** Optional cell class for custom alignment/wrapping */
@@ -213,8 +219,29 @@ const sortedRows = computed<T[]>(() => {
   });
 });
 
-const formatFallback = (value: unknown): string =>
-  isEmptyValue(value) ? "-" : String(value);
+const getDisplayRawValue = (col: TableColumn<T>, row: T): unknown => {
+  if (col.displayValue) return col.displayValue(row);
+  if (col.sortValue) return col.sortValue(row);
+  return getRawCellValue(row, col.key);
+};
+
+const formatCellValue = (col: TableColumn<T>, row: T): string => {
+  const val = getDisplayRawValue(col, row);
+  if (isEmptyValue(val)) return "-";
+  if (col.format) return col.format(val as number | string);
+  return String(val);
+};
+
+const getScoreClasses = (col: TableColumn<T>, row: T): Record<string, boolean> | undefined => {
+  const enabled = col.highlightScore ?? col.sortType === "number";
+  if (!enabled) return undefined;
+  const val = getDisplayRawValue(col, row);
+  if (typeof val !== "number" || !Number.isFinite(val)) return undefined;
+  return {
+    "dt-score-low": val < 6,
+    "dt-score-max": val >= 10,
+  };
+};
 </script>
 
 <template>
@@ -301,7 +328,9 @@ const formatFallback = (value: unknown): string =>
               ]"
             >
               <slot :name="`cell-${col.key}`" :row="row" :value="getRawCellValue(row, col.key)">
-                {{ formatFallback(getRawCellValue(row, col.key)) }}
+                <span :class="getScoreClasses(col, row)">
+                  {{ formatCellValue(col, row) }}
+                </span>
               </slot>
             </td>
           </tr>
@@ -571,5 +600,20 @@ const formatFallback = (value: unknown): string =>
   background-color: var(--vp-c-bg-soft);
   color: var(--vp-c-text-subtle, var(--vp-c-text));
   border: 1px solid var(--vp-c-border);
+}
+
+/* 通用分数高亮规则（< 6 标红，>= 10 加粗） */
+.dt-score-low {
+  color: #dc2626;
+  font-weight: 500;
+}
+
+[data-theme="dark"] .dt-score-low {
+  color: #f87171;
+}
+
+.dt-score-max {
+  font-weight: 700;
+  color: var(--vp-c-accent);
 }
 </style>

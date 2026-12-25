@@ -2,7 +2,7 @@
 icon: 34wujiaoxingpingfenshixin
 ---
 
-# 网站汇总
+# 网站
 
 ## Edge 插件
 

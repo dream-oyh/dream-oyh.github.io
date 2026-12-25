@@ -1,5 +1,20 @@
 [
   {
+    "name": "the great impersonator",
+    "slot": "the-great-impersonator",
+    "artist": "Halsey",
+    "scores": {
+      "melody": 8.8,
+      "production": 8,
+      "narrative": 9.6,
+      "vibe": 9
+    },
+    "tags": [
+      "病",
+      "生命"
+    ]
+  },
+  {
     "name": "The Great Divide",
     "slot": "the-great-divide",
     "artist": "Noah Kahan",

@@ -102,7 +102,7 @@ export default hopeTheme({
       },
     },
     icon: {
-      assets: "//at.alicdn.com/t/c/font_4435976_fv0lxf141o9.css",
+      assets: "//at.alicdn.com/t/c/font_4435976_2shebzda2cj.css",
     },
     comment: {
       provider: "Waline",
