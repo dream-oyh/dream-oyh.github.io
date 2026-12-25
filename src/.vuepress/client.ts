@@ -13,6 +13,8 @@ import skillSet from "./components/info/skillSet.vue";
 import RecentUpdates from "./components/RecentUpdates.vue";
 import gameTable from "./components/gameTable.vue";
 import paperTable from "./components/paperTable.vue";
+import albumTable from "./components/albumTable.vue";
+import singleTable from "./components/singleTable.vue";
 import Blog from "./layouts/Blog.vue";
 export default defineClientConfig({
   enhance: ({ app }) => {
@@ -30,6 +32,8 @@ export default defineClientConfig({
     app.component("RecentUpdates", RecentUpdates);
     app.component("gameTable", gameTable);
     app.component("paperTable", paperTable);
+    app.component("albumTable", albumTable);
+    app.component("singleTable", singleTable);
   },
   layouts: {
     Blog,

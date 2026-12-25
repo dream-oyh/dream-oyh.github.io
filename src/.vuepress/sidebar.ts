@@ -122,7 +122,7 @@ export default sidebar({
         },
         {
             text: "爱好&生活",
-            children: ["read.md", "travel.md", "game.md"],
+            children: ["read.md", "travel.md", "game.md", "music.md"],
         },
     ],
     "/credit/": ["index.md"],
