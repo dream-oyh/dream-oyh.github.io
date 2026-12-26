@@ -23,17 +23,17 @@ tag: 教程
 - 重定向 python，指定默认启动版本
 - `which python3.10` 找到 python3.10 的位置
 - `ln -s /path/to/python3.10 /usr/bin/python`
-- 环境变量设置：在`~/.bashrc`中添加：`alias python='/path/yo/python3.10'`
+- 环境变量设置：在 `~/.bashrc` 中添加：`alias python='/path/yo/python3.10'`
 
 ## 包管理器
 
 ### pip
 
-这是 Python 自带的包管理器，但是存在一定的问题，后将其弃用，改用[poetry](/code/python.html#poetry-在用)，其问题可见[产品吐槽](/artical/weakness.html#pip)板块。
+这是 Python 自带的包管理器，但是存在一定的问题，后将其弃用，改用 [poetry](/code/python.html#poetry-在用)，其问题可见[产品吐槽](/artical/weakness.html#pip)板块。
 
 ### poetry（在用）
 
-听从[绝对值\_x](https://absx.pages.dev/)的意见，选用了更为轻量且方便的 poetry 包管理器，有效解决了 pip 存在的两个问题，以下内容参考来源于[绝对值\_x](https://absx.pages.dev/)博客。
+听从[绝对值\_x](https://absx.pages.dev/) 的意见，选用了更为轻量且方便的 poetry 包管理器，有效解决了 pip 存在的两个问题，以下内容参考来源于[绝对值\_x](https://absx.pages.dev/) 博客。
 
 #### 安装
 
@@ -43,7 +43,7 @@ tag: 教程
 pip install poetry
 ```
 
-> linux 的 poetry 默认安装在`~/.local/bin/poetry`，如果不加环境变量的话是找不到他的，所以建议在`~/.bashrc`里设置`export PATH="$HOME/.local/bin:$PATH"`
+> linux 的 poetry 默认安装在 `~/.local/bin/poetry`，如果不加环境变量的话是找不到他的，所以建议在 `~/.bashrc` 里设置 `export PATH="$HOME/.local/bin:$PATH"`
 
 #### 配置
 
@@ -115,7 +115,7 @@ conda list  # 查看环境内工具包
 
 **踩坑 1：快捷键的前提是有焦点，但是焦点一般不在控件身上，而是在整个窗口上**
 
-customtkinter 的每个 widget 都是支持快捷键的，并且提供了`bind()`函数绑定快捷键，但是这个前提在于，计算机系统的焦点要在该 widget 上。但是在刚进入窗口时，计算机的焦点是整个窗口，而非特定的 widget。
+customtkinter 的每个 widget 都是支持快捷键的，并且提供了 `bind()` 函数绑定快捷键，但是这个前提在于，计算机系统的焦点要在该 widget 上。但是在刚进入窗口时，计算机的焦点是整个窗口，而非特定的 widget。
 
 在查询很多资料后，我采用的方法是为窗口绑定快捷键。
 
@@ -129,7 +129,7 @@ app.mainloop()
 这样窗口绑定了快捷键，并且与响应的回调函数匹配。
 
 ::: important 理解
-这里的回调函数，是和你想要的那个按钮/标签/滑动条的参数匹配的，比如说，你的按钮回调函数是`step_forward()`，那这里的回调函数也是调用`step_forward()`函数，其实本质上是让 app 窗口替这个按钮执行该函数。
+这里的回调函数，是和你想要的那个按钮/标签/滑动条的参数匹配的，比如说，你的按钮回调函数是 `step_forward()`，那这里的回调函数也是调用 `step_forward()` 函数，其实本质上是让 app 窗口替这个按钮执行该函数。
 
 > 但是一般谁会想到让窗口代替执行啊，最直接的想法难道不就是让按钮直接绑定吗？可恶的 Tkinter
 
@@ -137,17 +137,17 @@ app.mainloop()
 
 **踩坑 2：回调函数的写法**
 
-这里的之所以采用`lambda`关键字，是因为`bind()`的第二个参数会返回一个事件作为参数输入后面的函数中。但是在我的项目里，我是不需要这个事件作为输入的，所以采用`_`抛弃了这个参数。
+这里的之所以采用 `lambda` 关键字，是因为 `bind()` 的第二个参数会返回一个事件作为参数输入后面的函数中。但是在我的项目里，我是不需要这个事件作为输入的，所以采用 `_` 抛弃了这个参数。
 
-其次，`lambda`里面的可调用对象是需要加`()`的，否则没法用。 ~~这个盲点看了好久才发现~~
+其次，`lambda` 里面的可调用对象是需要加 `()` 的，否则没法用。 ~~这个盲点看了好久才发现~~
 
 **踩坑 3：按键的写法**
 
-这里就不得不提到 python 里`事件`这个概念了，详情可以看[这篇博客](https://www.cnblogs.com/yuanqiangfei/p/11624546.html)，他对`事件`这个概念做了比较深的剖析，在这里说一下我的踩坑点和学到的快捷键。
+这里就不得不提到 python 里 `事件` 这个概念了，详情可以看[这篇博客](https://www.cnblogs.com/yuanqiangfei/p/11624546.html)，他对 `事件` 这个概念做了比较深的剖析，在这里说一下我的踩坑点和学到的快捷键。
 
-1. 我本来想要设置`<Enter>`作为快捷键的，但是`<Enter>`代表的意思是鼠标进入窗口，真正的回车键应该打作`<Return>`
-2. `<Key-s>`表示按下`s`键，`Key`三个字决定了这个信号来自键盘
-3. `<Button-1>`表示按下鼠标左键，左中右三者数字分别是`123`，`<Button>`表示信号来自鼠标。
+1. 我本来想要设置 `<Enter>` 作为快捷键的，但是 `<Enter>` 代表的意思是鼠标进入窗口，真正的回车键应该打作 `<Return>`
+2. `<Key-s>` 表示按下 `s` 键，`Key` 三个字决定了这个信号来自键盘
+3. `<Button-1>` 表示按下鼠标左键，左中右三者数字分别是 `123`，`<Button>` 表示信号来自鼠标。
 
 ## 修饰符
 
@@ -178,21 +178,21 @@ foo
 
 ### @property
 
-`@property`适用于无参的“属性获取”。这个修饰符可以将函数当作变量用，这个变量的名称与函数名称同名，变量的值是函数的返回值，但是这样这个函数就不是不可调用的了。被`@property`修饰时，被修饰的函数（通常作为 getter 方法）默认不能直接传入额外参数
+`@property` 适用于无参的“属性获取”。这个修饰符可以将函数当作变量用，这个变量的名称与函数名称同名，变量的值是函数的返回值，但是这样这个函数就不是不可调用的了。被 `@property` 修饰时，被修饰的函数（通常作为 getter 方法）默认不能直接传入额外参数
 
 #### @<property_variable>.setter
 
-类中某`@property`变量的`setter`方法，其中`<property_variable>`是变量名称。`@property`修饰的变量有`getter`和`setter`两个方法，该修饰符`@<property_variable>.setter`定义的函数函数名与`@property`修饰的变量名相同，需要定义一个传入参数。`@<>.setter`修饰符定义的函数，**会在这个变量的值被设定时触发**，运行被定义的函数程序，进行相应的修改。
+类中某 `@property` 变量的 `setter` 方法，其中 `<property_variable>` 是变量名称。`@property` 修饰的变量有 `getter` 和 `setter` 两个方法，该修饰符 `@<property_variable>.setter` 定义的函数函数名与 `@property` 修饰的变量名相同，需要定义一个传入参数。`@<>.setter` 修饰符定义的函数，**会在这个变量的值被设定时触发**，运行被定义的函数程序，进行相应的修改。
 
 #### @<property_variable>.getter
 
-一般直接写`<property_variable>.value`就是在调用`getter`函数，返回该变量的值。
+一般直接写 `<property_variable>.value` 就是在调用 `getter` 函数，返回该变量的值。
 
 ## 数据结构
 
 ### 列表 list 和元组 tuple
 
-列表为一个由中括号`[]`括起来的一个数组，元组是小括号`()`，一般用列表，因为元组的内容在初始化之后就不可改变
+列表为一个由中括号 `[]` 括起来的一个数组，元组是小括号 `()`，一般用列表，因为元组的内容在初始化之后就不可改变
 
 列表支持的操作：
 
@@ -238,7 +238,7 @@ x ^ y # 补集，包括集合 x 和 y 的非共同元素
 
 ### os
 
-`os`库让 Python 能够与系统命令行交互，通过 python 操作系统文件，运行脚本，基本命令如下：
+`os` 库让 Python 能够与系统命令行交互，通过 python 操作系统文件，运行脚本，基本命令如下：
 
 ```python
 import os # 导入 os 库
@@ -256,7 +256,7 @@ os.rmdir('<dir>') # 删除指定目录
 
 #### csv 读取文件
 
-读取文件我还是觉得 pandas 会更方便一点，用`.head()`和`.tail()`读取头行和尾行，再用`.iloc[]`定位到具体数值，比 csv 方便很多。
+读取文件我还是觉得 pandas 会更方便一点，用 `.head()` 和 `.tail()` 读取头行和尾行，再用 `.iloc[]` 定位到具体数值，比 csv 方便很多。
 
 #### csv 写入文件
 
@@ -265,19 +265,19 @@ with open("example.csv",mode = 'w', newline='') as f:
   csv.writer(f).writerow(data: list)
 ```
 
-调用该语句就能在 csv 文件中写入`data`数据
+调用该语句就能在 csv 文件中写入 `data` 数据
 
-> 我最开始的时候没加`newline=''`导致我遇到一个问题，就是我一旦`writerow`写进一个新的行，软件总会自动先跳一空行，再写入数据，就使文档结构很奇怪
+> 我最开始的时候没加 `newline=''` 导致我遇到一个问题，就是我一旦 `writerow` 写进一个新的行，软件总会自动先跳一空行，再写入数据，就使文档结构很奇怪
 >
-> 网上查找后才发现需要加上`newline=''`参数，规避空行 ~~（python 设计师你怎么回事）~~
+> 网上查找后才发现需要加上 `newline=''` 参数，规避空行 ~~（python 设计师你怎么回事）~~
 
 #### csv 追加文件
 
-如果将`mode`设成`'w'`，会导致写入时覆盖已有数据。解决方法时将`'w'`修改为`'a+'`，将模式改为“追加”模式，这样再用`writerow`写入时，就会在 csv 文件的最下方加入新数据，而非完全覆盖了。
+如果将 `mode` 设成 `'w'`，会导致写入时覆盖已有数据。解决方法时将 `'w'` 修改为 `'a+'`，将模式改为“追加”模式，这样再用 `writerow` 写入时，就会在 csv 文件的最下方加入新数据，而非完全覆盖了。
 
 ## 生成器函数
 
-Python 中提供了关键字`yield`，用来定义生成器函数，可以看看[这篇教程](https://blog.csdn.net/mieleizhi0522/article/details/82142856)
+Python 中提供了关键字 `yield`，用来定义生成器函数，可以看看[这篇教程](https://blog.csdn.net/mieleizhi0522/article/details/82142856)
 
 ## Async / Await 协程函数
 

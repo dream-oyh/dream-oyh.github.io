@@ -21,21 +21,21 @@ npm create vue@latest
 
 这里面写 html 语法，构建 vue 组件的基本结构。
 
-- 参数前加`:`，是`v-bind`的简化调用，用于进行表达式调用，比如`:name = "person.name"`参数后的引号内可以写具体的表达式
-- `<li v-for="element in groups" key="element">{{element}}</li>` v-for 用于循环调用，里面的表达式应该写成`xx in xxx`；`v-for`和`key`应该绑定出现，key 为每个循环的元素提供了独一无二的标识。
+- 参数前加 `:`，是 `v-bind` 的简化调用，用于进行表达式调用，比如 `:name = "person.name"` 参数后的引号内可以写具体的表达式
+- `<li v-for="element in groups" key="element">{{element}}</li>` v-for 用于循环调用，里面的表达式应该写成 `xx in xxx`；`v-for` 和 `key` 应该绑定出现，key 为每个循环的元素提供了独一无二的标识。
 - `v-model=""` 引号内可以写表达式，用于和 script 中的数据做双向绑定。
 
 ### script
 
-这里面写 ts 脚本，存储数据和方法。写成`<script setup lang="ts">`指明用`ts`语言，`setup`是语法糖.
+这里面写 ts 脚本，存储数据和方法。写成 `<script setup lang="ts">` 指明用 `ts` 语言，`setup` 是语法糖.
 
 ### style
 
-存放 css 样式。写成`<style scoped>`否则会导致样式穿透
+存放 css 样式。写成 `<style scoped>` 否则会导致样式穿透
 
 ## vue 类型与方法
 
-以下方法使用前要先`import`
+以下方法使用前要先 `import`
 
 ```ts
 import { ref, reactive, toRefs, computed } from "vue";
@@ -43,13 +43,13 @@ import { ref, reactive, toRefs, computed } from "vue";
 
 ### ref
 
-对基本数据类型和对象类型的响应式函数。引用值的时候需要加`.value`。对于对象类型数据，先对对象名加`.value`，再读取深层数据
+对基本数据类型和对象类型的响应式函数。引用值的时候需要加 `.value`。对于对象类型数据，先对对象名加 `.value`，再读取深层数据
 
 ### reactive
 
-reactive 只能包裹对象类型数据，会将所包裹对象修改为 Proxy。对象内的深层数据也会被修改为响应式数据，调用数据时不需要加`.value`
+reactive 只能包裹对象类型数据，会将所包裹对象修改为 Proxy。对象内的深层数据也会被修改为响应式数据，调用数据时不需要加 `.value`
 
-reactive 定义的对象不能直接全部修改，需要用`Object.assign()`函数
+reactive 定义的对象不能直接全部修改，需要用 `Object.assign()` 函数
 
 ### toRefs
 
@@ -75,10 +75,10 @@ function changePerson() {
 
 ### computed
 
-`computed()`接受一个箭头函数。写法如下，`ans`接受 computed 计算出来的结果。
+`computed()` 接受一个箭头函数。写法如下，`ans` 接受 computed 计算出来的结果。
 
-- `computed()`本就已经是一个 ref 响应式数据
-- 可用于追踪数据变化，参与`computed()`计算的数据一旦发生改变，则`computed()`定义的数据就会重新计算
+- `computed()` 本就已经是一个 ref 响应式数据
+- 可用于追踪数据变化，参与 `computed()` 计算的数据一旦发生改变，则 `computed()` 定义的数据就会重新计算
 
 ```ts
 // 只读的计算属性写法
@@ -100,24 +100,24 @@ let ans = computed({
 
 监视的值：
 
-1. `ref`定义的数据
-2. `reactive`定义的数据
-3. 函数返回一个值（`getter`函数：能返回一个值的函数）
+1. `ref` 定义的数据
+2. `reactive` 定义的数据
+3. 函数返回一个值（`getter` 函数：能返回一个值的函数）
 4. 一个包含上述内容的数组
 
-watch 要指明监视的是哪个值，但是`watchEffect()`不用，直接在里面写条件即可，感觉会更方便一点。
+watch 要指明监视的是哪个值，但是 `watchEffect()` 不用，直接在里面写条件即可，感觉会更方便一点。
 
 ## 组件通信
 
 ### props
 
-可以通过`defineProps()`实现父传子和子传父。
+可以通过 `defineProps()` 实现父传子和子传父。
 
 ```ts
 defineProps<{ para1: string; para2: Function }>();
 ```
 
-其中`para1`用于父组件向子组件传递参数，`para2`是父组件向子组件传递函数句柄，然后子组件通过按钮或其他方式调用这个函数，来达到子向父的通信。该函数在父组件中定义，本质也是父传子。
+其中 `para1` 用于父组件向子组件传递参数，`para2` 是父组件向子组件传递函数句柄，然后子组件通过按钮或其他方式调用这个函数，来达到子向父的通信。该函数在父组件中定义，本质也是父传子。
 
 ### 自定义事件
 
@@ -138,7 +138,7 @@ defineProps<{ para1: string; para2: Function }>();
 </script>
 ```
 
-这里的`@custom-event`是自定义事件，类似于 button 按钮中的`@click="()=>{}"`.子组件中用`defineEmits`接收事件。**自定义事件的命名一般用 kebab-case 命名法。**
+这里的 `@custom-event` 是自定义事件，类似于 button 按钮中的 `@click="()=>{}"`.子组件中用 `defineEmits` 接收事件。**自定义事件的命名一般用 kebab-case 命名法。**
 
 ```ts
 <template>
@@ -159,7 +159,7 @@ const emit = defineEmits(['custom-event'])
 
 安装：`pnpm i mitt`
 
-需要在`utils`文件夹下建立`emitter.ts`文件，在这里面写 mitt 的配置。mitt 用于创建公共事件，组件在触发这个公共事件时，调用相关函数，完成信息传递。可以实现任意组件通信。
+需要在 `utils` 文件夹下建立 `emitter.ts` 文件，在这里面写 mitt 的配置。mitt 用于创建公共事件，组件在触发这个公共事件时，调用相关函数，完成信息传递。可以实现任意组件通信。
 
 提供数据的组件触发事件（发布消息），接收数据的组件绑定事件（订阅消息）
 
@@ -194,11 +194,11 @@ setTimeout(() => {
 export default emitter;
 ```
 
-注意：使用 mitt 的时候，需要在组件卸载时调用`onUnmounted()`解绑事件，对内存不太友好。
+注意：使用 mitt 的时候，需要在组件卸载时调用 `onUnmounted()` 解绑事件，对内存不太友好。
 
 ### v-model 双向绑定
 
-用于有用户交互的组件上。用户通过组件输入的值和组件本身绑定的值，二者之间双向绑定，会同时更新。给组件传入`v-model`参数，参数内填写值的存储变量，需要是响应式数据。
+用于有用户交互的组件上。用户通过组件输入的值和组件本身绑定的值，二者之间双向绑定，会同时更新。给组件传入 `v-model` 参数，参数内填写值的存储变量，需要是响应式数据。
 
 ### $attrs
 
@@ -210,5 +210,5 @@ export default emitter;
 <Child v-bind="$attrs"/>
 ```
 
-就能把父给子的组件全部穿透至孙组件，然后用`props`接收。
+就能把父给子的组件全部穿透至孙组件，然后用 `props` 接收。
 

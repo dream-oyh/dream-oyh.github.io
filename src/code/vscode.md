@@ -26,7 +26,7 @@ cursor 可以同步 VSCode 配置，并且为代码工作区提供丰富的 AI �
 
 ### 添加至右键菜单
 
-- `Win-R`，输入`regedit`回车，打开注册表编辑器
+- `Win-R`，输入 `regedit` 回车，打开注册表编辑器
 - 分别导航至三个目录：
   - `计算机\HKEY_CLASSES_ROOT\*\shell` - 为文件添加右键菜单
   - `计算机\HKEY_CLASSES_ROOT\Directory\shell` - 为文件夹添加右键菜单

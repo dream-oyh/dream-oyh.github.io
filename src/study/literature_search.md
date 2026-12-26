@@ -20,7 +20,7 @@ icon: xiangmu
 ## Web of science
 
 1. 注意调整搜索数据集，从默认的"All Databases"调整到“Web of Science Core Collection”
-2. 在每个搜索条件里可以用“or”“and”作为连接，支持以`*`号作为通配符
+2. 在每个搜索条件里可以用“or”“and”作为连接，支持以 `*` 号作为通配符
 3. 只能每次 1000 篇地导出文献，支持 excel 格式，但是不支持 csv
 
 ## Scopus

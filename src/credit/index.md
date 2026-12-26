@@ -13,7 +13,7 @@ sidebar: false
 
 **资料站主要内容**：中南大学交通院与计算机院大多数公共课与部分专业课的课程备考资料
 
-资料站以`Dream-oyh的blog`为中心站点，将电子版文档部署在 <HopeIcon icon="github"/> github 和 <HopeIcon icon="gitee"/>gitee 两个平台，讲解视频资料在[中南大学 - 交小宣](https://space.bilibili.com/1555991769)和[真\_Dream 同学](https://space.bilibili.com/1901628168)平台均有发布，而本站点集成了所有的文档与视频链接，这里是最完整的资料站。
+资料站以 `Dream-oyh的blog` 为中心站点，将电子版文档部署在 <HopeIcon icon="github"/> github 和 <HopeIcon icon="gitee"/>gitee 两个平台，讲解视频资料在[中南大学 - 交小宣](https://space.bilibili.com/1555991769)和[真\_Dream 同学](https://space.bilibili.com/1901628168)平台均有发布，而本站点集成了所有的文档与视频链接，这里是最完整的资料站。
 
 <HopeIcon icon="github"/> github 与 <HopeIcon icon="gitee"/>gitee 平台的仓库链接如下：
 
@@ -47,8 +47,8 @@ sidebar: false
 
 ### 从<HopeIcon icon="gitee"/>gitee 下载全仓库方法
 
-1. 进入[ gitee 仓库 ](https://gitee.com/o19859860010/csu_stte_files)后，点击文件夹右上角橙色的`克隆/下载`按钮
-2. 弹出页面后，点击右上角`下载ZIP`即可。
+1. 进入[ gitee 仓库 ](https://gitee.com/o19859860010/csu_stte_files)后，点击文件夹右上角橙色的 `克隆/下载` 按钮
+2. 弹出页面后，点击右上角 `下载ZIP` 即可。
 
 ## 资料站索引
 
@@ -74,7 +74,7 @@ sidebar: false
 - [大学物理（二）](https://github.com/dream-oyh/csu_stte_files/tree/main/数学物理公共课/大学物理（二）)
   - [整本书公式整理](https://github.com/dream-oyh/csu_stte_files/tree/main/数学物理公共课/大学物理（二）/整本书公式整理)
   - [大学物理（二）课件 - 周良玉老师](https://github.com/dream-oyh/csu_stte_files/tree/main/数学物理公共课/大学物理（二）/课件)
-  - [量子力学思维导图 (下载`.html` 文件即可)](https://github.com/dream-oyh/csu_stte_files/tree/main/数学物理公共课/大学物理（二）)
+  - [量子力学思维导图 (下载 `.html` 文件即可)](https://github.com/dream-oyh/csu_stte_files/tree/main/数学物理公共课/大学物理（二）)
 - [概率论](https://github.com/dream-oyh/csu_stte_files/tree/main/数学物理公共课/概率论)
   - [交通院 T 班辅学第三弹——概率大题辅学笔记](https://github.com/dream-oyh/csu_stte_files/blob/main/数学物理公共课/概率论/T班辅学第三弹——概率论辅学笔记.pdf)
 

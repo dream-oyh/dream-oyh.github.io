@@ -9,7 +9,7 @@ tag: 教程
 
 ## 环境安装
 
-使用爬虫需要安装`requests`和`bs4`两个第三方库
+使用爬虫需要安装 `requests` 和 `bs4` 两个第三方库
 
 安装命令为：
 
@@ -112,9 +112,9 @@ response = requests.get(
 )
 ```
 
-定义 User-agent 的目的是把爬虫程序伪装成正常浏览器，通过`requests.get()`导入请求，括号内为待爬取网站的 url 网址。
+定义 User-agent 的目的是把爬虫程序伪装成正常浏览器，通过 `requests.get()` 导入请求，括号内为待爬取网站的 url 网址。
 
-定义的`response`是一个`response`对象，可以返回以下值：
+定义的 `response` 是一个 `response` 对象，可以返回以下值：
 
 ```python
 print(response.status_code) # 返回状态码
@@ -135,7 +135,7 @@ soup = BeautifulSoup(content, "html.parser") # 解析网页内容，通过"html.
 
 以该[专门用于联系爬虫的网页](http://books.toscrape.com/)为例，现在需要爬取每本书的价格。
 
-首先，在网页中找到所有价格所在的标签，并确认其属性。具体确认方法是，在网页内右键，点击“检查”（或者直接按 F12 键调取界面源码），再按`ctrl+shift+C`在页面中选择价格元素进行查看（也就是 F12 打开窗口后最左上角的按键），观察价格所处位置，其被标签`<p class="price_color"></p>`所定义。因此，我们要找的元素，是这个网页中`p`标签的`price_color`类的字符。
+首先，在网页中找到所有价格所在的标签，并确认其属性。具体确认方法是，在网页内右键，点击“检查”（或者直接按 F12 键调取界面源码），再按 `ctrl+shift+C` 在页面中选择价格元素进行查看（也就是 F12 打开窗口后最左上角的按键），观察价格所处位置，其被标签 `<p class="price_color"></p>` 所定义。因此，我们要找的元素，是这个网页中 `p` 标签的 `price_color` 类的字符。
 
 程序如下：
 
@@ -143,7 +143,7 @@ soup = BeautifulSoup(content, "html.parser") # 解析网页内容，通过"html.
 all_price = soup.findAll("p", attrs={"class": "price_color"})
 ```
 
-其中，`findAll()`函数第一个参数为`html`的标签，`attrs`需要提供键值对，表示类的属性。得到的`all_price`类似一个列表，包含了所有符合要求的标签（但其实是`'bs4.element.ResultSet`对象）.
+其中，`findAll()` 函数第一个参数为 `html` 的标签，`attrs` 需要提供键值对，表示类的属性。得到的 `all_price` 类似一个列表，包含了所有符合要求的标签（但其实是 `'bs4.element.ResultSet` 对象）.
 
 接下来，我们需要提取出标签中的内容，即价格。
 
@@ -182,7 +182,7 @@ for price in all_price:
 
 ### 一些变式
 
-如果需要爬取的标签，是`h3`元素下的`a`元素，那需要将程序更改为：
+如果需要爬取的标签，是 `h3` 元素下的 `a` 元素，那需要将程序更改为：
 
 ```python
 all_price = soup.findAll("h3")
@@ -192,13 +192,13 @@ for price in all_price:
         print(h3_a_price.string[2:])
 ```
 
-即，`findAll`得到的对象可以再次迭代寻找。
+即，`findAll` 得到的对象可以再次迭代寻找。
 
 ## 模拟浏览器
 
-相较于`requests`库，`selenium` 的模拟浏览器能够进行更复杂的网页点击、跳转操作 ~~（可能`requests`库也行？只是我不会？）~~ ，但是实测之后发现`selenium`槽点太多，需要把`chrome`和`chromedriver`匹配到相同版本（Chrome 浏览器的版本管理又是一坨，至少我找了半天找不到），而且在配置 Github Action 时也非常困难，所以`selenium`只适用于本机跑。
+相较于 `requests` 库，`selenium` 的模拟浏览器能够进行更复杂的网页点击、跳转操作 ~~（可能 `requests` 库也行？只是我不会？）~~ ，但是实测之后发现 `selenium` 槽点太多，需要把 `chrome` 和 `chromedriver` 匹配到相同版本（Chrome 浏览器的版本管理又是一坨，至少我找了半天找不到），而且在配置 Github Action 时也非常困难，所以 `selenium` 只适用于本机跑。
 
-之后发现了`DrissionPage`这个 selenium 的平替包，不需要 driver 驱动器的匹配，可以直接生成模拟浏览器，具体使用可以见我的[校卡余额查询项目](https://github.com/dream-oyh/CSU_card_read)和[官网](https://drissionpage.cn/)。
+之后发现了 `DrissionPage` 这个 selenium 的平替包，不需要 driver 驱动器的匹配，可以直接生成模拟浏览器，具体使用可以见我的[校卡余额查询项目](https://github.com/dream-oyh/CSU_card_read)和[官网](https://drissionpage.cn/)。
 
 ### Drission Page 前期准备
 

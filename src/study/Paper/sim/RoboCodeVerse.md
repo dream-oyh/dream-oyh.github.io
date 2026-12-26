@@ -2,7 +2,7 @@
 
 ### Key point
 
-- 多LLM协作的闭环验证的资产生成管线
+- 多 LLM 协作的闭环验证的资产生成管线
 
 #### 资产生成
 
@@ -17,8 +17,8 @@
   | Interaction | 拉、推、旋转、按压及抓取位置       |
   | Dependency  | 操作不同部件的前后依赖关系         |
   | Acceptance  | 可验证的生成要求                   |
-- Coding LLM （Gemini 3.8 Flash 和 Gemini 4 Argon）编写资产生成程序，基于已有的 3DCodeVerse 框架进行扩展。生成Blender Python，构造每一个刚体部件的几何形状；URDF，定义不同部件之间的运动学关系；物理属性声明，描述质量、材质、摩擦、阻尼和安装条件。
-- Mujuco环境的物理验证：
+- Coding LLM （Gemini 3.8 Flash 和 Gemini 4 Argon）编写资产生成程序，基于已有的 3DCodeVerse 框架进行扩展。生成 Blender Python，构造每一个刚体部件的几何形状；URDF，定义不同部件之间的运动学关系；物理属性声明，描述质量、材质、摩擦、阻尼和安装条件。
+- Mujuco 环境的物理验证：
   | 测试 | 具体检查内容 | 可能发现的问题 |
   |---|---|---|
   | Loading | 能否正确加载，部件位姿是否正确 | URDF 错误、部件错位 |

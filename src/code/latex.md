@@ -13,7 +13,7 @@ tag: 教程
 
 ::: tip latex 学习建议
 
-建议用[overleaf](https://www.overleaf.com)作为 latex 编辑 IDE，方便！overleaf 社区集合了很多好用的模板，而且不需要占用电脑本地存储空间。
+建议用 [overleaf](https://www.overleaf.com) 作为 latex 编辑 IDE，方便！overleaf 社区集合了很多好用的模板，而且不需要占用电脑本地存储空间。
 
 latex 公式指令查询：[在线 Latex 公式编辑器](https://www.latexlive.com/)
 
@@ -27,7 +27,7 @@ latex 表格快速制作：[快速制作表格-web 端工具](https://www.tables
 
 学习：想要学习 latex 数学公式编辑语法可以用妈咪说搭建的可视化网站：[在线 Latex 公式编辑器](https://www.latexlive.com/)
 
-建议使用[Overleaf](https://www.overleaf.com)网站，在线的 latex 语法编辑器
+建议使用 [Overleaf](https://www.overleaf.com) 网站，在线的 latex 语法编辑器
 :::
 
 ## 我的常用模板
@@ -118,7 +118,7 @@ Hello dream-oyh!
 ![](https://cdn.statically.io/gh/dream-oyh/dream-oyh.github.io/images/latex_1.png)
 :::
 
-- 若需要处理中文，需要在导言区引入`ctex`宏包。
+- 若需要处理中文，需要在导言区引入 `ctex` 宏包。
 
 ```latex
 \usepackage{ctex} % 引入 ctex 宏包，从而可以输出中文
@@ -449,7 +449,7 @@ $a~b$ % 硬空格
 
 ## latex 浮动体环境
 
-仅仅用`\includegraphics`与`tabular`语法，只能实现表格与图片的创建，无法对其进行排版，创建浮动体环境，即可对于表格与图片进行位置调整，插入题注，交叉引用等操作。
+仅仅用 `\includegraphics` 与 `tabular` 语法，只能实现表格与图片的创建，无法对其进行排版，创建浮动体环境，即可对于表格与图片进行位置调整，插入题注，交叉引用等操作。
 
 - 浮动体环境的创建
 
@@ -467,7 +467,7 @@ $a~b$ % 硬空格
 ```
 
 - 居中排版
-  在浮动体环境中用`\centering`命令，居中排版，他只影响环境中的内容
+  在浮动体环境中用 `\centering` 命令，居中排版，他只影响环境中的内容
 
 ```latex
 \begin{figure}
@@ -523,7 +523,7 @@ xxx 可见图\ref{figure1}
 
 注 1：由于跨平台的问题，部分 latex 语法在 vuepress 中无法使用
 
-注 2：`\text{}`可用于在数学模式下临时切换成文本模式
+注 2：`\text{}` 可用于在数学模式下临时切换成文本模式
 
 ### 行内公式
 
@@ -626,11 +626,11 @@ xxx 可见图\ref{figure1}
 \end{equation}
 ```
 
-同样，也可使用`\label{□}`进行公式编号，进而通过`ref{□}`实现交叉引用
+同样，也可使用 `\label{□}` 进行公式编号，进而通过 `ref{□}` 实现交叉引用
 
 若不需要公式编号，需要在 equation\*中输入公式，使用此环境前需要在导言区引入 amsmath 宏包（语句：`\usepackage{amsmath}`）。
 
-此环境中允许`\label{□}`标签与`ref{□}`的交叉引用，此时的编号为公式所在小节编号
+此环境中允许 `\label{□}` 标签与 `ref{□}` 的交叉引用，此时的编号为公式所在小节编号
 
 ```latex
 \begin{equation*}
@@ -852,7 +852,7 @@ ba
 \end{gather*}
 ```
 
-也可以在`\\`前使用`\notag `阻止编号
+也可以在 `\\` 前使用 `\notag ` 阻止编号
 
 ```latex
 \begin{gather}

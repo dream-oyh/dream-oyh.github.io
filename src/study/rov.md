@@ -80,21 +80,21 @@ icon: Robot
     - 执行`poetry install`安装环境
 
   - 运行 isaac sim
-    - 执行`poetry run isaac-sim.selector.sh`，然后点击第一项`Isaac Sim`启动
+    - 执行 `poetry run isaac-sim.selector.sh`，然后点击第一项 `Isaac Sim` 启动
     - 等待一会儿后即可正常启动~首次加载会比较慢
 
 ## ISAAC LAB 安装
 
 我的设置不适用于大多数人，因为执着于用 poetry 管理包环境（
 
-1. 编辑`~/.bashrc`，设置 ISAASIM 的根目录
+1. 编辑 `~/.bashrc`，设置 ISAASIM 的根目录
 
 ```sh
 # Isaac Sim root directory
 export ISAACSIM_PATH="${HOME}/.local/share/ov/pkg/isaac-sim-4.2.0"
 ```
 
-2. 设置`python`执行环境（问题分析）
+2. 设置 `python` 执行环境（问题分析）
 
 这步有些复杂了。下面是官网要求的配置项：
 
@@ -105,10 +105,10 @@ export ISAACSIM_PYTHON_EXE="${ISAACSIM_PATH}/python.sh"
 
 但是这有个问题，这个启动脚本会构建一个纯粹的、自包含的运行环境。它会把 Isaac Sim 自己的内部库路径添加到 `PYTHONPATH` 中，而不知道 poetry 所生成的虚拟环境，无法读取到需要的包。所以会出现两个矛盾的情况：
 
-- 如果用`${ISAACSIM_PYTHON_EXE}`启动脚本，会无法读取 poetry 管理的包，提示`no module ...`
-- 如果用`poetry run python`启动脚本，会丢失相关`isaacsim`的相关启动文件，提示`no module 'isaacsim' found`，所以应该采取一个两种兼顾的方法。
+- 如果用 `${ISAACSIM_PYTHON_EXE}` 启动脚本，会无法读取 poetry 管理的包，提示 `no module ...`
+- 如果用 `poetry run python` 启动脚本，会丢失相关 `isaacsim` 的相关启动文件，提示 `no module 'isaacsim' found`，所以应该采取一个两种兼顾的方法。
 
-3. 在`isaac sim`根目录下设置`run.sh`脚本文件，设置如下，即：把 poetry 环境下安装的包和依赖，都一并传给`${ISAACSIM_PATH}/python.sh`作为启动文件，这样启动 python 脚本就既可以拿到`isaacsim`的启动文件，又能拿到 poetry 虚拟环境下的库文件。
+3. 在 `isaac sim` 根目录下设置 `run.sh` 脚本文件，设置如下，即：把 poetry 环境下安装的包和依赖，都一并传给 `${ISAACSIM_PATH}/python.sh` 作为启动文件，这样启动 python 脚本就既可以拿到 `isaacsim` 的启动文件，又能拿到 poetry 虚拟环境下的库文件。
 
 ```sh title="run.sh"
 #!/bin/bash
@@ -137,7 +137,7 @@ echo "-----------------------------------------------------"
 PYTHONPATH=$POETRY_SITEPACKAGES $ISAACSIM_ROOT/python.sh "$@"
 ```
 
-同时，设置`ISAACSIM_PYTHON_EXE`环境变量为该脚本，即：在`~/.bashrc`文件内添加环境变量：
+同时，设置 `ISAACSIM_PYTHON_EXE` 环境变量为该脚本，即：在 `~/.bashrc` 文件内添加环境变量：
 
 ```sh
 export ISAACSIM_PYTHON_EXE="${ISAACSIM_PATH}/run.sh"
@@ -350,12 +350,12 @@ extract_python_exe() {
   1. 机身后部（摄像头方向为前方）最大的黑色水密件连接即视为 ROV 启动
   2. 灰色盒子（电力载波）通电启动，灰盒上红色指示灯应点亮
   3. PC 用网线与灰盒连接
-  4. 在 PC 端`设置` - `以太网` 中设置 PC 端 IP
+  4. 在 PC 端 `设置` - `以太网` 中设置 PC 端 IP
      > - 编辑 ip 为“手动”
      > - 设置 ip 地址：`***.***.***.***`
      > - 子网前缀长度：24
      > - 网关：`***.***.***.***`
-     > - cmd 内运行`ping $YOUR_IP$`测试连接是否正常，正常的话会收到 4 个数据包
+     > - cmd 内运行 `ping $YOUR_IP$` 测试连接是否正常，正常的话会收到 4 个数据包
 - 软件 nomachine 连接
   - [nomachine 8.2.3 下载](https://kb.nomachine.com/SU11T00239)
   - PC 端连接上网线后，nomachine 会自动读取到从机，双击连接即可。
@@ -370,7 +370,7 @@ source ~/catkin_ws0/devel/setup.bash # 本机中工作空间很乱，还未理�
 # 注意以上两条添加的先后顺序
 ```
 
-- 设置主机 ip，在`~/.bashrc`最后写入（原本是为了主从机通信服务的，现在不需要，所以不需要加入从机的 ip）
+- 设置主机 ip，在 `~/.bashrc` 最后写入（原本是为了主从机通信服务的，现在不需要，所以不需要加入从机的 ip）
 
 ```sh title="~/.bashrc"
 export ROS_HOSTNAME=$YOUR_IP # 主机ip地址
@@ -379,11 +379,11 @@ export ROS_IP=$YOUR_IP # 主机IP地址
 ```
 
 - 调整工作空间包路径
-  已将`robot_serial`功能包从`dmuuv_src`中移到`src`根目录文件夹下， ==不知会不会有其他影响==，但是现在只有这样才能正常跑
+  已将 `robot_serial` 功能包从 `dmuuv_src` 中移到 `src` 根目录文件夹下， ==不知会不会有其他影响==，但是现在只有这样才能正常跑
 
 ### 功能包结构
 
-`dmuuv_src`功能包中存放有几个子包，分别是；
+`dmuuv_src` 功能包中存放有几个子包，分别是；
 
 - `dmuuv_msgs`: msg 类型定义
 - `imu570_tools`: imu 通信
@@ -394,13 +394,13 @@ export ROS_IP=$YOUR_IP # 主机IP地址
 
 ### 电机转动 PWM 控制测试
 
-- stm32 通信连接的是`/dev/ttyUSB1`接口，给全部权限，运行如下命令（每次开机重启权限会重置，务必检查权限是否添加到位，否则会使串口启动失败）
+- stm32 通信连接的是 `/dev/ttyUSB1` 接口，给全部权限，运行如下命令（每次开机重启权限会重置，务必检查权限是否添加到位，否则会使串口启动失败）
 
 ```sh
 sudo chmod 777 /dev/ttyUSB1
 ```
 
-- 检查`robot_serial`功能包`launch`文件夹下`send_pwm.launch`启动文件，检查其连接串口应为`/dev/ttyUSB1`
+- 检查 `robot_serial` 功能包 `launch` 文件夹下 `send_pwm.launch` 启动文件，检查其连接串口应为 `/dev/ttyUSB1`
 - 硬件连接：各个电机的水密缆与腔体上的水密件分别连接，其中最中间的水密件是连接前方照明灯的，可以先不用连接。确保连接紧密后继续操作步骤。
 - 启动 ROS 节点，以下命令需要分别在三个终端内运行：
 
@@ -422,15 +422,15 @@ python test_pwm_keyboard.py # 启动用键盘控制电机转动pwm的控制节�
   <div style="display: flex; justify-content: space-evenly;"> 
   <figure class="rov_motor_mapping_figure">
   <img class="rov_mortor_mapping_img" src="/images/rov/motor_hw_number.png" alt="通过py程序操控电机时，py上的顺序编号和水密件的映射关系"/> 
-  <figcaption> 图1：通过py程序操控电机时，py上的顺序编号和水密件的映射关系 </figcaption>
+  <figcaption> 图 1：通过 py 程序操控电机时，py 上的顺序编号和水密件的映射关系 </figcaption>
   </figure>
   <figure class="rov_motor_mapping_figure">
   <img class="rov_mortor_mapping_img" src="/images/rov/motor_sw_number.png" alt="电机的硬件连接，电机编号和水密件的映射关系，电机编号见右图"/> 
-  <figcaption> 图2：电机的硬件连接，电机编号和水密件的映射关系，电机编号见右图 </figcaption>
+  <figcaption> 图 2：电机的硬件连接，电机编号和水密件的映射关系，电机编号见右图 </figcaption>
   </figure>
   <figure class="rov_motor_mapping_figure">
   <img class="rov_mortor_mapping_img" src="/images/rov/motor_layout.png" alt="电机的布局，其编号和左图的编号一致"/> 
-  <figcaption> 图3：电机的布局，其编号和左图的编号一致 </figcaption>
+  <figcaption> 图 3：电机的布局，其编号和左图的编号一致 </figcaption>
   </figure>
   </div>
 
@@ -438,11 +438,11 @@ python test_pwm_keyboard.py # 启动用键盘控制电机转动pwm的控制节�
 
 - python 程序编码错误，导致中文注释无法识别
 
-在程序最开始加上`#coding: utf-8`指明编码模式
+在程序最开始加上 `#coding: utf-8` 指明编码模式
 
-- python 解释器错误：因环境不对，导致各类包未找到，比如这次没有找到`yaml`包
+- python 解释器错误：因环境不对，导致各类包未找到，比如这次没有找到 `yaml` 包
 
-修改 shebang，将`#!/usr/bin/env python`修改为`#!/usr/bin/env python3`
+修改 shebang，将 `#!/usr/bin/env python` 修改为 `#!/usr/bin/env python3`
 
 ## UUV Simulator
 
@@ -452,7 +452,7 @@ python test_pwm_keyboard.py # 启动用键盘控制电机转动pwm的控制节�
 
 ### Actuators 执行器
 
-通过`.xacro`文件配置
+通过 `.xacro` 文件配置
 
 xacro 一种 xml 语言，用于构建 urdf 包，这个 urdf 包主要是用来搭建一个机器人的，可以用于配置机器人的传感器、模型、环境等信息。[官方文档](https://wiki.ros.org/xacro)
 
@@ -463,7 +463,7 @@ xacro 一种 xml 语言，用于构建 urdf 包，这个 urdf 包主要是用来
 - `dynamic`
 - `conversion`
 
-`<xacro:macro name="thruster_macro">`用于定义推进器单元，主要包括：`thruster link`, `joint`, `Gazebo plugin`
+`<xacro:macro name="thruster_macro">` 用于定义推进器单元，主要包括：`thruster link`, `joint`, `Gazebo plugin`
 
 - `<link name="${robot_namespace}/thruster_${thruster_id}">`
   - `<inertial>`-标签，用于描述推进器转子的惯性质量等参数
@@ -488,29 +488,29 @@ xacro 一种 xml 语言，用于构建 urdf 包，这个 urdf 包主要是用来
 xacro 的宏定义包含：
 
 - `macro`-定义新的宏
-  - `name`参数可以指定该宏的名字，在之后通过`xacro:<name>`来调用这个新定义的宏
-  - `param`参数可以指定该宏需要的输入参数，在之后调用时输入
+  - `name` 参数可以指定该宏的名字，在之后通过 `xacro:<name>` 来调用这个新定义的宏
+  - `param` 参数可以指定该宏需要的输入参数，在之后调用时输入
 - `insert_block`-插入代码块
 - `property`-定义属性
 - `box_inertial`-定义盒状物体的惯性参数
-  - `<origin>`标签用于定义惯性参考系的位置和姿态，包含`xyz`和`rpy`参数
+  - `<origin>` 标签用于定义惯性参考系的位置和姿态，包含 `xyz` 和 `rpy` 参数
 
 #### Fins Unit
 
 包含：`dynamic model` and `a lift and drag model`
 
-- `dynamic model`转子动力学
-- `lift and drag model`升降力模型
+- `dynamic model` 转子动力学
+- `lift and drag model` 升降力模型
 
-定义和 thruster 单元类似，把`conversion`模型换成`liftdrag`
+定义和 thruster 单元类似，把 `conversion` 模型换成 `liftdrag`
 
 ### Gazebo World 环境信息配置
 
-通过`.world`文件配置
+通过 `.world` 文件配置
 
 - `<physics>`- 配置物理引擎
   - `<ode>`-ode 微分方程求解器
-- `<scene>`场景信息：白云、雾气等
+- `<scene>` 场景信息：白云、雾气等
 - `<spherical_coordinates>`-坐标系放置的经纬度
 - `<light>`-光照信息
 - `<plugin name="underwater_current_plugin" filename="libuuv_underwater_current_ros_plugin.so">`-水流插件，需要配置水流速度大小与速度方向
@@ -519,7 +519,7 @@ xacro 的宏定义包含：
 
 场景类型：
 
-- `AUV Underwater World`-包含`FinPlugin`和`FinROSPlugin`插件，可以产生多个 AUV
+- `AUV Underwater World`-包含 `FinPlugin` 和 `FinROSPlugin` 插件，可以产生多个 AUV
 - `Empty Underwater World`
 - `Ocean waves world`
 
@@ -527,7 +527,7 @@ xacro 的宏定义包含：
 
 基于路径点产生轨迹，把任意路径**分成直线和曲线段**，利用参数方程定义轨迹，然后再根据方程生成路径点数据
 
-两个功能包存放于`uuv_trajectory_control`中，分别为`uuv_waypoints`和`uuv_trajectory_generator`
+两个功能包存放于 `uuv_trajectory_control` 中，分别为 `uuv_waypoints` 和 `uuv_trajectory_generator`
 
 ## 项目结构
 
@@ -539,7 +539,7 @@ xacro 的宏定义包含：
 rosrun uuv_assistants create_new_robot_model --robot_name <ROBOT_NAME>
 ```
 
-这会创建一个名为`<ROBOT_NAME>_description`文件夹，该文件夹的结构为：
+这会创建一个名为 `<ROBOT_NAME>_description` 文件夹，该文件夹的结构为：
 
 ```
 <ROBOT_NAME>_description
@@ -563,14 +563,14 @@ rosrun uuv_assistants create_new_robot_model --robot_name <ROBOT_NAME>
 
 - `upload.launch`: 是加载该机器人的 launch 文件
 - `meshes/`: 该文件夹下放置有该机器人的 3D 模型文件，便于机器人的可视化呈现
-- `urdf/`：该文件夹中包含有用来搭建一个机器人的，可以用于配置机器人的传感器、模型、环境等信息，用`.xacro`文件配置，采用`xml`文件配置，机器人的[Actuators 执行器](#actuators-执行器)就是用这个文件夹来定义的。
-- `robot/`：该文件夹中用`.xacro`配置一个机器人的基本信息，但是通过调用`urdf/`的包，把推进器、传感器等信息连接起来。
+- `urdf/`：该文件夹中包含有用来搭建一个机器人的，可以用于配置机器人的传感器、模型、环境等信息，用 `.xacro` 文件配置，采用 `xml` 文件配置，机器人的 [Actuators 执行器](#actuators-执行器)就是用这个文件夹来定义的。
+- `robot/`：该文件夹中用 `.xacro` 配置一个机器人的基本信息，但是通过调用 `urdf/` 的包，把推进器、传感器等信息连接起来。
 
 ## 添加自定义 launch 文件
 
-- 在某个指定功能包的`launch`文件夹内添加`.launch`文件
-- 在该功能包的`scripts`文件夹内添加`.py`脚本文件
-- **运行命令：**`sudo chmod +x /path_to_python_file`为该 python 脚本文件添加权限
+- 在某个指定功能包的 `launch` 文件夹内添加 `.launch` 文件
+- 在该功能包的 `scripts` 文件夹内添加 `.py` 脚本文件
+- **运行命令：**`sudo chmod +x /path_to_python_file` 为该 python 脚本文件添加权限
 
 ## 动力学相关
 
@@ -580,11 +580,11 @@ rosrun uuv_assistants create_new_robot_model --robot_name <ROBOT_NAME>
 roslaunch <ROBOT_NAME>_control start_thruster_manager.launch reset_tam:=true
 ```
 
-通过以上命令可以启动`thruster_manager`，可以通过设置`reset_tam:=false`来生成 tam 矩阵。
+通过以上命令可以启动 `thruster_manager`，可以通过设置 `reset_tam:=false` 来生成 tam 矩阵。
 
 - tam 矩阵的用法：
 
-tam 矩阵为`6x6`矩阵，各行各列意义如下：
+tam 矩阵为 `6x6` 矩阵，各行各列意义如下：
 
 - 行代表 6 个控制需求
   - 前 3 行：X、Y、Z 方向的力

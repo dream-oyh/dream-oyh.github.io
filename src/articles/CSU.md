@@ -45,7 +45,7 @@ icon: tubiaozhizuomoban-
 
 很离谱，很抽象。这是门必修课，如果被抽到这个老师，==坚强！==
 
-一堆报告，课上要做三个`创新性研讨`、实验报告、期末还要再做一个个人的课程设计，我的课程设计已经开源到 github，以下是链接。
+一堆报告，课上要做三个 `创新性研讨`、实验报告、期末还要再做一个个人的课程设计，我的课程设计已经开源到 github，以下是链接。
 
 [控制工程课程设计](https://github.com/dream-oyh/Control_Engneering_Twice_Work_Python)
 

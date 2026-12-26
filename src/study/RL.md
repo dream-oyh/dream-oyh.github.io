@@ -56,7 +56,7 @@ $$ S_t \overset{A_t}{\rightarrow}R_{t+1},S_{t+1}\overset{A_{t+1}}{\rightarrow}R_
 $$G_t = R_{t+1} + \gamma R_{t+2} + \gamma^2 R_{t+3} + \cdots$$
 $$=R_{t+1} +\gamma(R_{t+2}+\gamma R_{t+3}+\cdots)$$
 $$=R_{t+1}+\gamma G_{t+1}$$
-- <switText text1="state value" text2="状态值"/> $G_t$的期望值，$v_{\pi}(s)=\mathbb{E}[G_t|S_t=s]$，不同的策略会得到不同的轨迹，也就有不同状态值。return是针对单个轨迹的reward和，state value是针对该策略下所有可能轨迹的reward和的平均值。
+- <switText text1="state value" text2="状态值"/> $G_t$的期望值，$v_{\pi}(s)=\mathbb{E}[G_t|S_t=s]$，不同的策略会得到不同的轨迹，也就有不同状态值。return 是针对单个轨迹的 reward 和，state value 是针对该策略下所有可能轨迹的 reward 和的平均值。
 $$v_{\pi}(s)=\mathbb{E}[G_t|S_t=s]$$
 $$=\mathbb{E}[R_{t+1}+\gamma G_{t+1}|S_t=s]$$
 $$=\mathbb{E}[R_{t+1}|S_t=s]+\gamma \mathbb{E}[G_{t+1}|S_t=s]$$
@@ -73,15 +73,15 @@ $$\mathbb{E}[G_{t+1}|S_t=s]=\Sigma_{s'} [v_{\pi}(s')(\Sigma_a p(s'|s,a)\pi(a|s))
     - $v_\pi = [v_\pi(s_1),v_\pi(s_2),\cdots, v_\pi(s_n)]^T$
     - $r_\pi = [r_\pi(s_1),r_\pi(s_2),\cdots, r_\pi(s_n)]^T$
     - $P_\pi\in\mathbb{R}^{n\times n}, P_{\pi,i,j}=p_{\pi}(s_j|s_i)$,即状态转移概率矩阵。
-- 在给定一个策略后，需要通过贝尔曼方程求解每一个状态的state value，这个过程叫作policy evaluation.由于求解贝尔曼方程需要求逆矩阵，所以为了防止奇异矩阵，在实际中一般采用迭代法求解，即：$v_{k+1}=r_\pi+\gamma P_\pi v_k$
-- <switText text1="action value" text2="行动值"/> agent从一个状态出发，选择一个行动能够得到的return的平均值。$q_\pi(s,a)=\mathbb{E}[G_t|S_t=s,A_t=a]$。
-  - 和state value的联系：$v_\pi(s)=\Sigma_a (\pi(a|s)q_\pi(s,a))$
+- 在给定一个策略后，需要通过贝尔曼方程求解每一个状态的 state value，这个过程叫作 policy evaluation.由于求解贝尔曼方程需要求逆矩阵，所以为了防止奇异矩阵，在实际中一般采用迭代法求解，即：$v_{k+1}=r_\pi+\gamma P_\pi v_k$
+- <switText text1="action value" text2="行动值"/> agent 从一个状态出发，选择一个行动能够得到的 return 的平均值。$q_\pi(s,a)=\mathbb{E}[G_t|S_t=s,A_t=a]$。
+  - 和 state value 的联系：$v_\pi(s)=\Sigma_a (\pi(a|s)q_\pi(s,a))$
   - $q_\pi(s,a) = \Sigma_r p(r|s,a)r+\Sigma_{s'} v_{\pi}(s')\Sigma_a p(s'|s,a)$
 
 ## 贝尔曼最优公式
 
-- <switText text1="optimal policy" text2="最优策略"/> 如果一个policy下任意状态的state value都比另一个policy下任意状态的state value要大，那前一个policy就是optimal policy.
-- <switText text1="Bellman optimality equation" text2="贝尔曼最优公式"/> $v_{\pi}(s)=\max_\pi \Sigma_a \{\pi(a|s)[(\Sigma_r p(r|s,a)r+\Sigma_{s'} v_{\pi}(s')\Sigma_a p(s'|s,a))]\}$<br>$=\max_\pi \Sigma_a \pi(a|s)q(s,a)$，其中$q(s,a)$代表action value
+- <switText text1="optimal policy" text2="最优策略"/> 如果一个 policy 下任意状态的 state value 都比另一个 policy 下任意状态的 state value 要大，那前一个 policy 就是 optimal policy.
+- <switText text1="Bellman optimality equation" text2="贝尔曼最优公式"/> $v_{\pi}(s)=\max_\pi \Sigma_a \{\pi(a|s)[(\Sigma_r p(r|s,a)r+\Sigma_{s'} v_{\pi}(s')\Sigma_a p(s'|s,a))]\}$<br>$=\max_\pi \Sigma_a \pi(a|s)q(s,a)$，其中$q(s,a)$代表 action value
   - 矩阵形式：$v=\max_\pi (r_\pi + \gamma P_\pi v)$
   - 需要考虑的问题：
     - Algorithm：公式如何求解？
@@ -93,7 +93,7 @@ $$\mathbb{E}[G_{t+1}|S_t=s]=\Sigma_{s'} [v_{\pi}(s')(\Sigma_a p(s'|s,a)\pi(a|s))
   - 如果我们把右侧的最优问题看成一个函数（因为$v$会初始给定），则最优公式转变成：$v=f(v)$，变成了一个经典的不动点（fixed point）问题。
 - <switText text1="contraction mapping" text2="压缩映射"/> $f$是一个压缩映射的话，则有： $||f(x_1)-f(x_2)||\le \gamma ||x_1-x_2||$
   - 如果一个函数满足压缩映射，那他他一定存在唯一的一个不定点 $x^*$ ，使得 $f(x^*)=x^*$
-  - 具体这个不动点怎么算呢，可以用迭代求，$x_{k+1}=f(x_k)$，当k趋于无穷大的时候，x会趋向于不动点，这个收敛是指数级别的。
+  - 具体这个不动点怎么算呢，可以用迭代求，$x_{k+1}=f(x_k)$，当 k 趋于无穷大的时候，x 会趋向于不动点，这个收敛是指数级别的。
 - 记结论：贝尔曼公式是一个压缩映射函数，一定存在唯一一个不动点，且这个不动点就是方程的解。
 - 求解最优贝尔曼方程的方法：
   - 迭代求不动点 $v^*$
@@ -102,12 +102,12 @@ $$\mathbb{E}[G_{t+1}|S_t=s]=\Sigma_{s'} [v_{\pi}(s')(\Sigma_a p(s'|s,a)\pi(a|s))
 ## 值迭代和策略迭代
 
 - <switText text1="state iteration" text2="值迭代"/> $v_{k+1}=f(v_k)=\max_\pi (r_\pi+\gamma P_\pi v_k)$
-  1. policy update：**给定 $v_k$**，求解满足条件的 $\pi_{k+1}$, $\pi_{k+1}=\argmax_\pi(r_\pi +\gamma P_\pi v_k)$，是一个优化过程。这个优化问题的解法不难，是通过计算每一个状态对应每一个的行动的action value，取最大的那个action value就是当前最好的策略，如此反复迭代。
+  1. policy update：**给定 $v_k$**，求解满足条件的 $\pi_{k+1}$, $\pi_{k+1}=\argmax_\pi(r_\pi +\gamma P_\pi v_k)$，是一个优化过程。这个优化问题的解法不难，是通过计算每一个状态对应每一个的行动的 action value，取最大的那个 action value 就是当前最好的策略，如此反复迭代。
   2. value update：计算在$\pi_{k+1}$策略下的$v_{k+1}$,以此作为下一迭代步的初始值。
 - <switText text1="policy iteration" text2="策略迭代"/> 
-  1. policy evaluation：**给定初始策略 $\pi_0$**,求解该策略下的贝尔曼公式，得到$v_{\pi_k}$的state value，其中$v_{\pi_k}=r_{\pi_k}+\gamma P_{\pi_k}v_{\pi_k}$。在这一步过程中，求解 $v_{\pi_k}$ 就是在求解贝尔曼方程，有两种方法：1）逆矩阵，2）迭代。而我们不采用逆矩阵方法，所以在整个大的policy iteration框架下，还有一步小的迭代，这一步迭代是为了确定在给定策略条件下，各个状态的state value。
-  2. policy improvement：$\pi_{k+1}=\argmax_\pi(r_\pi + \gamma P_{\pi}v_{\pi_k})$，选取在该state value下最大的action value，作为下一步的新策略。以此完成策略的迭代。
-- *state iteration*和*policy iteration*对比
+  1. policy evaluation：**给定初始策略 $\pi_0$**,求解该策略下的贝尔曼公式，得到$v_{\pi_k}$的 state value，其中$v_{\pi_k}=r_{\pi_k}+\gamma P_{\pi_k}v_{\pi_k}$。在这一步过程中，求解 $v_{\pi_k}$ 就是在求解贝尔曼方程，有两种方法：1）逆矩阵，2）迭代。而我们不采用逆矩阵方法，所以在整个大的 policy iteration 框架下，还有一步小的迭代，这一步迭代是为了确定在给定策略条件下，各个状态的 state value。
+  2. policy improvement：$\pi_{k+1}=\argmax_\pi(r_\pi + \gamma P_{\pi}v_{\pi_k})$，选取在该 state value 下最大的 action value，作为下一步的新策略。以此完成策略的迭代。
+- *state iteration* 和 *policy iteration* 对比
 
 |步骤|策略迭代|值迭代|备注|
 |:---|:---|:---|:---|
@@ -119,29 +119,29 @@ $$\mathbb{E}[G_{t+1}|S_t=s]=\Sigma_{s'} [v_{\pi}(s')(\Sigma_a p(s'|s,a)\pi(a|s))
 
 在第四步求解的时候，策略迭代需要用迭代法求解贝尔曼公式，以此来得到 $v_{\pi_1}$ 的值，为了求这个值需要先给定一个初始估计值，然后迭代无穷步最后收敛值真实值。而值迭代，在第四步，是需要根据已知的初始值迭代一步得到下一次的新值。两者都是在用迭代法求解贝尔曼公式，策略迭代算了很多步，值迭代只算了一步。
 
-- 由此引出*truncated policy iteration*，前面的算法一致，但是在这步只需要迭代有限步，不是只迭代一步，也不是非常多步，而是一个中间值。（初始给一个瞎猜的策略）
+- 由此引出 *truncated policy iteration*，前面的算法一致，但是在这步只需要迭代有限步，不是只迭代一步，也不是非常多步，而是一个中间值。（初始给一个瞎猜的策略）
 
 ## 蒙特卡洛迭代法 <switText text1="non-incremental" text2="非增量式/非迭代式的"/>
 
-之所以要提出蒙特卡洛，是因为在大多数情况下，我们是不知道系统模型的，无法使用贝尔曼公式。所以需要有大量的数据做支撑，来拟合出原有的数据分布概率模型。在蒙特卡洛方法里，旨在通过大量的尝试，推测出 $q_{\pi_k}(s,a)$ 的**期望值**。然后再采用policy iteration做迭代优化。通过 $v_\pi(s)=\Sigma_a (\pi(a|s)q_\pi(s,a))$ 计算下一步的 state value。
+之所以要提出蒙特卡洛，是因为在大多数情况下，我们是不知道系统模型的，无法使用贝尔曼公式。所以需要有大量的数据做支撑，来拟合出原有的数据分布概率模型。在蒙特卡洛方法里，旨在通过大量的尝试，推测出 $q_{\pi_k}(s,a)$ 的**期望值**。然后再采用 policy iteration 做迭代优化。通过 $v_\pi(s)=\Sigma_a (\pi(a|s)q_\pi(s,a))$ 计算下一步的 state value。
 
-- 最基础的蒙特卡洛算法：要求从一个随机估计的策略出发，对每一个(s,a)，都遍历N个episode，求这N个episode的平均return值作为(s,a)状态-策略对的action value。
-- *MC-based Exploring Starts*：遍历N个episode太过漫长，考虑任意一个episode链：$(s_1, a_1)\rightarrow (s_3, a_2)\rightarrow (s_2, a_4)\rightarrow (s_2, a_5)\rightarrow \cdots$ ，通过这个链，可以计算出 $(s_1, a_1)$ 的action value，同时还能够获得 $(s_2, a_4)$ 的action value，因为 $g_{(s_1,a_1)} = r_{(s_1,a_1)} + \gamma g_{(s_3, a_2)}$。然后这个方法，就把这一次的episode作为action value的估计值，代入policy iteration做优化 ~~（说是可以通过数学证明，证明出这样是依然收敛的，背结论吧，感觉后面多半不会用到）~~。
-  - 在具体的编程实现中，建议逆序递推做累加，每一次都给return的值 $+\gamma g_{(s_{t}, a_{t})}$ ，就能计算出这条链上每一个 $(s,a)$ 的action value。
-- *MC-based $\varepsilon$-greedy*：这里提出了*soft policy*的概念，也就是说每一个策略里每一个行动不是唯一确定的，而是有概率发生的，这个概率定义为：
-  - 对于*greedy action*（就是action value最大的action），$\pi(a|s)=1-\frac{\varepsilon}{|\mathcal{A}(s)|}(\mathcal{A}(s)-1)$
-  - 对于其他action，$\pi(a|s)=\frac{\varepsilon}{|\mathcal{A}(s)|}$
+- 最基础的蒙特卡洛算法：要求从一个随机估计的策略出发，对每一个(s,a)，都遍历 N 个 episode，求这 N 个 episode 的平均 return 值作为(s,a)状态-策略对的 action value。
+- *MC-based Exploring Starts*：遍历 N 个 episode 太过漫长，考虑任意一个 episode 链：$(s_1, a_1)\rightarrow (s_3, a_2)\rightarrow (s_2, a_4)\rightarrow (s_2, a_5)\rightarrow \cdots$ ，通过这个链，可以计算出 $(s_1, a_1)$ 的 action value，同时还能够获得 $(s_2, a_4)$ 的 action value，因为 $g_{(s_1,a_1)} = r_{(s_1,a_1)} + \gamma g_{(s_3, a_2)}$。然后这个方法，就把这一次的 episode 作为 action value 的估计值，代入 policy iteration 做优化 ~~（说是可以通过数学证明，证明出这样是依然收敛的，背结论吧，感觉后面多半不会用到）~~。
+  - 在具体的编程实现中，建议逆序递推做累加，每一次都给 return 的值 $+\gamma g_{(s_{t}, a_{t})}$ ，就能计算出这条链上每一个 $(s,a)$ 的 action value。
+- *MC-based $\varepsilon$-greedy*：这里提出了 *soft policy* 的概念，也就是说每一个策略里每一个行动不是唯一确定的，而是有概率发生的，这个概率定义为：
+  - 对于 *greedy action*（就是 action value 最大的 action），$\pi(a|s)=1-\frac{\varepsilon}{|\mathcal{A}(s)|}(\mathcal{A}(s)-1)$
+  - 对于其他 action，$\pi(a|s)=\frac{\varepsilon}{|\mathcal{A}(s)|}$
   - $\varepsilon$ 是[0,1]的一个正数，$\mathcal{A}(s)$ 是当前状态所拥有行动的数目。
-  - 之所以会选择用*soft policy*是为了平衡 **exploitation** 和 **exploration**，平衡探索性和最优性。
-  > $\varepsilon$-greedy 其实就是把原来是确定性的 $\pi(a|s)$ 转换成了stochastic的情况。
+  - 之所以会选择用 *soft policy* 是为了平衡 **exploitation** 和 **exploration**，平衡探索性和最优性。
+  > $\varepsilon$-greedy 其实就是把原来是确定性的 $\pi(a|s)$ 转换成了 stochastic 的情况。
 
 ## 【数学基础】随机近似与随机梯度下降
 
 - <switText text1="incremental" text2="增量式"/>方法计算平均数。设置 $w_k=\frac{1}{k+1}\Sigma_i^N \frac{1}{N}x_i$，则可以通过推导推出递推关系式：==$w_{k+1}=w_k-\frac{1}{k}(w_k-x_k)$==。为什么要这么做呢？因为有时候数据量太大了，要是来一个采样数据就需要重新全部加起来算平均值，对算力要求是很高的。而有了递推式，就可以做到来一个采样，就只要一步计算就能得到加上这个采样后的新平均值，简化运算要求。这是一个特殊的<switText text1="Robbins-Monro算法" text2="RM"/>
 - <switText text1="Robbins-Monro算法" text2="RM"/>
-  ：类似于随机梯度下降。其目的是解决一个黑箱函数的解。举个例子，我有一个函数 $g(w)=0$, 这个函数$g$是什么我不知道，但是我想要正确的解 $w^*$，这个就引入了迭代式的RM算法。即： $w_{k+1} = w_k - a_k \tilde{g}(w_k, \eta_k) = w_k- a_k(g(w_k)+\eta)$
+  ：类似于随机梯度下降。其目的是解决一个黑箱函数的解。举个例子，我有一个函数 $g(w)=0$, 这个函数$g$是什么我不知道，但是我想要正确的解 $w^*$，这个就引入了迭代式的 RM 算法。即： $w_{k+1} = w_k - a_k \tilde{g}(w_k, \eta_k) = w_k- a_k(g(w_k)+\eta)$
   - $w_{k+1}$ 是下一步需要输入的输入值
-  - $a_k$ 是正的系数。一般取接近于0的常数。如果 $a_k=\frac{1}{k}$，$g(w)=w-x$，则就转变成了<switText text1="incremental" text2="增量式"/>方法计算均值。
+  - $a_k$ 是正的系数。一般取接近于 0 的常数。如果 $a_k=\frac{1}{k}$，$g(w)=w-x$，则就转变成了<switText text1="incremental" text2="增量式"/>方法计算均值。
   - $\tilde{g}(w_k, \eta_k)$ 这步是输入$w_k$后模型的响应**观察量**，是包括噪声的，噪声也未知
   - 关于这个定理的运用，数学上要求满足一定的条件，太复杂了，暂且不论。
   ```mermaid
@@ -151,7 +151,7 @@ $$\mathbb{E}[G_{t+1}|S_t=s]=\Sigma_{s'} [v_{\pi}(s')(\Sigma_a p(s'|s,a)\pi(a|s))
         C --> |"$$w_{k+1} = w_k - a_k \tilde{g}(w_k, \eta_k)$$"| D("$$w_{k+1}$$")
         D --> B
   ```
-- 对于优化问题： $\min_w J(w)=\mathbb{E[f(w,X)]}$（w是参数，X是已知概率分布的随机变量，$J(w)$是求期望），有多种解法
+- 对于优化问题： $\min_w J(w)=\mathbb{E[f(w,X)]}$（w 是参数，X 是已知概率分布的随机变量，$J(w)$是求期望），有多种解法
   - <switText text1="Gradient Descent" text2="GD，梯度下降"/> 
   $$w_{k+1} = w_k-a_k\nabla_w \mathbb{E}[f(w_k, X)]$$ 
   但是这个$\mathbb{E}[]$期望很难求。要么用模型，要么用数据。
@@ -176,12 +176,12 @@ $$\mathbb{E}[G_{t+1}|S_t=s]=\Sigma_{s'} [v_{\pi}(s')(\Sigma_a p(s'|s,a)\pi(a|s))
 :::
 
 
-- <switText text1="Time Difference" text2="TD算法（时序差分算法）"/> 用于估计model-free情况下的*状态值（state value）*
+- <switText text1="Time Difference" text2="TD算法（时序差分算法）"/> 用于估计 model-free 情况下的*状态值（state value）*
   $$v_{t+1}(s_t)=v_t(s_t)-\alpha_t(s_t)[v_t(s_t)-[r_{t+1}+\gamma v_t(s_{t+1})]]$$
-  $$v_{t+1}(s)=v_t(s), \forall s\ne s_t\text{（所有没被访问的状态，其state value保持不变）}$$
+  $$v_{t+1}(s)=v_t(s), \forall s\ne s_t\text{（所有没被访问的状态，其 state value 保持不变）}$$
   - $v_{t+1}(s_t)$ 新的估计值
   - $v_t(s_t)$ 当前估计值
-  - $r_{t+1}+\gamma v_t(s_{t+1})$ TD目标值 $\bar{v}_t$
+  - $r_{t+1}+\gamma v_t(s_{t+1})$ TD 目标值 $\bar{v}_t$
   > **为什么这个目标值是 $\bar{v}_t$？**
   >
   > 把最原始的公式变换为：$v_{t+1}(s_t)=v_t(s_t)-\alpha_t(s_t)[v_t(s_t)-\bar{v}_t]$
@@ -195,16 +195,16 @@ $$\mathbb{E}[G_{t+1}|S_t=s]=\Sigma_{s'} [v_{\pi}(s')(\Sigma_a p(s'|s,a)\pi(a|s))
   > $$v_{t+1}(s_t) - \bar{v}_t \le [v_t(s_t)-\bar{v}_t]$$
   > 
   > 意味着 $v_{t+1}(s_t)$ 和 $\bar{v}_t$ 之间的误差越来越小，也就是说逐渐向着 $\bar{v}_t$ 逼近。$
-  - $v_t(s_t)-[r_{t+1}+\gamma v_t(s_{t+1})] = v_t(s_t) - \bar{v}_t$ TD误差 $\delta_t$
+  - $v_t(s_t)-[r_{t+1}+\gamma v_t(s_{t+1})] = v_t(s_t) - \bar{v}_t$ TD 误差 $\delta_t$
   > 注意我们要估计的值是 $v_\pi$，误差可以写作 $\delta_{\pi, t} \doteq v_\pi(s_t)-[r_{t+1}+\gamma v_\pi(s_{t+1})]$
   >
   > $$\mathbb{E}[\delta_{\pi,t}|S_t=s_t]=v_{\pi}(s_t)-\mathbb{E}[R_{t+1}+\gamma v_\pi(S_{t+1})|S_t=s_t]=0$$
   > 
-  > 所以能证明这个参数的期望是0，也就可以用于表示误差。
+  > 所以能证明这个参数的期望是 0，也就可以用于表示误差。
   >
-  > TD误差也可以表示innovation，我们发现新的信息和现在有误差，所以就借用新信息来改进当前策略。
-  - 如果参考RM算法，时序差分公式的其实是在求解这个方程 $w = v_{t}(s_t) = \mathbb{E}[r_{t+1}+\gamma v_\pi(s')|S=s_t]$ 而这个其实是<switText text1="Bellman Expectation Equation" text2="BEE, 贝尔曼期望公式"/>（和[贝尔曼公式](#贝尔曼公式)类似）由此TD算法实现了**不用模型的情况**求解贝尔曼公式，但是给到相对应的数据（包括了对 $R$ 和 $v_\pi (S')$ 的采样）。
-    - 而现在需要的是 $(s,r,s')$ 的采样，一般会替换成 $(s_t,r_{t+1},s_{t+1})$ 的轨迹，这样访问到哪个s，就可以更新哪个s的采样，而不用反复做某一个s的采样。
+  > TD 误差也可以表示 innovation，我们发现新的信息和现在有误差，所以就借用新信息来改进当前策略。
+  - 如果参考 RM 算法，时序差分公式的其实是在求解这个方程 $w = v_{t}(s_t) = \mathbb{E}[r_{t+1}+\gamma v_\pi(s')|S=s_t]$ 而这个其实是<switText text1="Bellman Expectation Equation" text2="BEE, 贝尔曼期望公式"/>（和[贝尔曼公式](#贝尔曼公式)类似）由此 TD 算法实现了**不用模型的情况**求解贝尔曼公式，但是给到相对应的数据（包括了对 $R$ 和 $v_\pi (S')$ 的采样）。
+    - 而现在需要的是 $(s,r,s')$ 的采样，一般会替换成 $(s_t,r_{t+1},s_{t+1})$ 的轨迹，这样访问到哪个 s，就可以更新哪个 s 的采样，而不用反复做某一个 s 的采样。
 - <switText text1="Sarsa" text2="state-action-reward-state-action"/> 
   - 估计 action value
   - 再采用 policy improvement 估计最优策略
@@ -212,14 +212,14 @@ $$\mathbb{E}[G_{t+1}|S_t=s]=\Sigma_{s'} [v_{\pi}(s')(\Sigma_a p(s'|s,a)\pi(a|s))
     - 已知：策略 $\pi$，经验（数据）： $\{(s_t, a_t, r_{t+1},s_{t+1},a_{t+1})\}_t$
     - $q_{t+1}(s_t,a_t) = q_t(s_t,a_t)-\alpha_t(s_t,a_t)[q_t(s_t,a_t)-[r_{t+1}+\gamma q_t(s_{t+1},a_{t+1})]]$
     - $q_{t+1}(s,a) = q_t(s,a), \forall(s,a)\ne (s_t,a_t)$ （对于）所有未遍历到的状态和行动，都不采取更新
-    > 和TD算法类似的，其实就是在用RM算法求解 $w=\mathbb{E}[r_{t+1}+\gamma q_\pi(s_{t+1},a_{t+1}) | S=s_t, A=a_t]$ 问题
+    > 和 TD 算法类似的，其实就是在用 RM 算法求解 $w=\mathbb{E}[r_{t+1}+\gamma q_\pi(s_{t+1},a_{t+1}) | S=s_t, A=a_t]$ 问题
 - <switText text1="Expected Sarsa" text2="期望Sarsa算法"/>
   - 已知：策略 $\pi$，经验（数据）： $\{(s_t, a_t, r_{t+1},s_{t+1})\}_t$
   - $q_{t+1}(s_t,a_t) = q_t(s_t,a_t)-\alpha_t(s_t,a_t)[q_t(s_t,a_t)-(r_{t+1}+\gamma \mathbb{E}[q_t(s_{t+1},\mathcal{A})])]$
   - 其中，$\mathbb{E}[q_t(s_{t+1},\mathcal{A})]=\Sigma_a \pi_t(a|s_{t+1})q_t(s_{t+1},a)=v_t(s_{t+1})$
   - $q_{t+1}(s,a) = q_t(s,a), \forall(s,a)\ne (s_t,a_t)$ （对于）所有未遍历到的状态和行动，都不采取更新
   - 相较于 Sarsa 的改动：
-    - TD的目标值发生改变，不再需要 $q_t(s_{t+1},a_{t+1})$，而需要计算 $\mathbb{E}[q_t(s_{t+1},\mathcal{A})]$，计算量变得更大了
+    - TD 的目标值发生改变，不再需要 $q_t(s_{t+1},a_{t+1})$，而需要计算 $\mathbb{E}[q_t(s_{t+1},\mathcal{A})]$，计算量变得更大了
     - 由于不再需要 $a_{t+1}$，所以经验数据从 $\{(s_t, a_t, r_{t+1},s_{t+1},a_{t+1})\}_t$ 变为 $\{(s_t, a_t, r_{t+1},s_{t+1})\}_t$
 - <switText text1="Q-learning" text2="Q-learning"/>
   - $q_{t+1}(s_t,a_t) = q_t(s_t,a_t)-\alpha_t(s_t,a_t)[q_t(s_t,a_t)-(r_{t+1}+\gamma \max_{a\in \mathcal{A}}q_t(s_{t+1},a))]$

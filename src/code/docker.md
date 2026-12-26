@@ -145,7 +145,7 @@ docker commit -m "描述信息" -a "作者" 容器id 新的镜像名[:tag] # 和
 docker build -f dockerfile -t <指定镜像名>[:tag] <url>  # 构建镜像
 ```
 
-注意最后的`<url>`指的是镜像构建的上下文环境，镜像构建要 COPY，这个`<url>`就是 COPY 的路径，一般就用一个点`.`，表示当前目录。[ref](https://blog.csdn.net/xs20691718/article/details/79502019)
+注意最后的 `<url>` 指的是镜像构建的上下文环境，镜像构建要 COPY，这个 `<url>` 就是 COPY 的路径，一般就用一个点 `.`，表示当前目录。[ref](https://blog.csdn.net/xs20691718/article/details/79502019)
 
 ## 容器数据卷
 
@@ -163,13 +163,13 @@ docker run -it -v 主机目录:容器内目录 镜像id /bin/bash  # 类似于�
 
 ::: note 测试
 
-通过下方命令能够把主机桌面上的`test_centos`文件夹挂载到容器内的`/home`目录
+通过下方命令能够把主机桌面上的 `test_centos` 文件夹挂载到容器内的 `/home` 目录
 
 ```sh
 docker run -it -v C:\Users\13995\Desktop\test_centos:/home centos /bin/bash
 ```
 
-如果此时运行`docker inspect <containerid>`，则会发现输出命令中有下方内容，说明挂载成功
+如果此时运行 `docker inspect <containerid>`，则会发现输出命令中有下方内容，说明挂载成功
 
 ```json
  "Mounts": [
@@ -208,7 +208,7 @@ CMD                     # 指定这个容器启动时要运行的命令——只
 
 ## 镜像发布到 Docker Hub
 
-1. 注册[Docker Hub](https://hub.docker.com/)账号
+1. 注册 [Docker Hub](https://hub.docker.com/) 账号
 2. `docker login -u <用户名> -p <密码>` 登录 docker
 3. `docker push <镜像名>`
 4. `docker tag <镜像名> <新镜像名>[:tag]` 可用于重建镜像名和 tag 版本号

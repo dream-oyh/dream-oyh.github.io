@@ -27,7 +27,7 @@ curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo ap
 
 ::: details 报错：gpg: no valid OpenPGP data found.
 
-参考[ref](https://blog.csdn.net/weixin_43464623/article/details/118339598)之后，发现需要将管道符拆开运行
+参考 [ref](https://blog.csdn.net/weixin_43464623/article/details/118339598) 之后，发现需要将管道符拆开运行
 
 然后先运行了第一个 curl 命令，但是报错：
 
@@ -84,9 +84,9 @@ sudo apt install python3-rosinstall pytho3-rosinstall-generator python3-wstool b
 - **话题**（Topic）：异步通信机制（没有办法知道发布者和订阅者是否及时收到，没有反馈），节点间用来传输数据的重要总线，发布/订阅模型（publisher, subscriber），数据从 Publisher 传输到 Subscriber。同一个话题的 Publisher 和 Subscriber 可以不唯一。
   - 适用场景：数据传输
 - **消息**（Message）：话题数据，具有一定的类型和数据结构
-  - 使用`.msg`文件定义消息结构，与编程语言无关
+  - 使用 `.msg` 文件定义消息结构，与编程语言无关
 - **服务**（Service）：同步通信机制，使用客户端/服务器模型（Client, Server），客户端发布请求（request）数据，服务器完成后回应应答（response）数据。
-  - 使用`.srv`文件定义请求和应答结构，与编程语言无关。
+  - 使用 `.srv` 文件定义请求和应答结构，与编程语言无关。
   - 适用场景：逻辑处理
 - **参数**（Parameter）：全局共享字典，可通过网络访问的共享、多变量字典
 - **功能包**（Packages）：ROS 中的基本单元，包含节点源码、配置文件、数据定义等
@@ -104,7 +104,7 @@ rosrun turtlesim turtlesim_node
 rosrun turtlesim turtle_telelop_key
 ```
 
-可以通过`rqt`打开 qt 可视化工具，运行：
+可以通过 `rqt` 打开 qt 可视化工具，运行：
 
 ```shell
 rqt
@@ -185,7 +185,7 @@ echo $ROS_PACKAGE_PATH
 
 ## 功能包
 
-代码都要放在功能包里去编译，而不能全部放在`src`下去编译。一个工作空间不允许有两个同名功能包，但是不同的工作空间允许有同名功能包。
+代码都要放在功能包里去编译，而不能全部放在 `src` 下去编译。一个工作空间不允许有两个同名功能包，但是不同的工作空间允许有同名功能包。
 
 ### 创建功能包
 
@@ -194,7 +194,7 @@ cd ~/<Workspace_name>/src
 catkin_create_pkg test_pkg std_msgs rospy roscpp
 ```
 
-其中`test_pkg`是功能包的名称，后面跟着的是创建这个包要用到的依赖。这些依赖会被记录在`package.xml`文件中。创建功能包之后，会在工作空间的`src`内新建一个`test_pkg`文件夹，这个功能包文件夹中包括：
+其中 `test_pkg` 是功能包的名称，后面跟着的是创建这个包要用到的依赖。这些依赖会被记录在 `package.xml` 文件中。创建功能包之后，会在工作空间的 `src` 内新建一个 `test_pkg` 文件夹，这个功能包文件夹中包括：
 
 - `src`-该功能包的代码文件
 - `include`-cpp 头文件
@@ -220,7 +220,7 @@ source ~/<Workspace_name>/devel/setup.bash
 3. 创建 Massages 数据
 4. 按照一定频率循环发送 Mssesages。
 
-在`<package>/src`新建一个`.cpp`文件，写下面的代码，我这里是定义了名字为`learning_topic`的功能包，然后新建了`velocity_publisher.cpp`文件，其内容：
+在 `<package>/src` 新建一个 `.cpp` 文件，写下面的代码，我这里是定义了名字为 `learning_topic` 的功能包，然后新建了 `velocity_publisher.cpp` 文件，其内容：
 
 ```c++ title="learning_topic/src/velocity_publisher.cpp"
 #include <ros/ros.h>
@@ -267,29 +267,29 @@ Launch 文件包含了节点的定义，和其他 Launch 文件（通过 include
 ### 如何启动 launch 文件
 
 - 命令行：`roslaunch package_name launch_file` 指定哪个 package 里的哪个 launch file
-  > 一个 ROS 的 package 里要包含有`launch`,`scripts`文件夹
+  > 一个 ROS 的 package 里要包含有 `launch`,`scripts` 文件夹
   >
-  > - `launch`: 该文件夹中放置这个包的`.launch`文件
+  > - `launch`: 该文件夹中放置这个包的 `.launch` 文件
   > - `scripts`: 该文件夹中放置这个包中要用到的脚本文件，一般是 python 或者 c++
 - 命令行：`roslaunch ~/.../.../launch_file` 直接指定 launch file 目录
 
-### 如何写`.launch`文件
+### 如何写 `.launch` 文件
 
-`.launch`文件采用`xml`格式，具体标签有：
+`.launch` 文件采用 `xml` 格式，具体标签有：
 
 - `<node>`：创建一个节点，含有如下参数：
   - `type=""`：该节点运行的脚本路径
-    > 直接输入脚本文件名即可，注意脚本要放在`scripts`文件夹下
+    > 直接输入脚本文件名即可，注意脚本要放在 `scripts` 文件夹下
   - `pkg=""`：所使用的功能包，指定该脚本是来自于哪个功能包
   - `name=""`：节点名称，可以自定义
-- `<include>`：执行外部`.launch`文件，含有如下参数：
+- `<include>`：执行外部 `.launch` 文件，含有如下参数：
   - `file=""`：用绝对路径，例如：`file="$(find bluerov2_description)/launch/upload.launch"`
-  - `<arg name="" default="">`： `<include>`标签中可以添加`<arg>`参数，指定参数名称`name`和默认值`default`作为参数，这里的参数将会传进`<include>`所指定的`.launch`文件。
-- `<arg name="" default="">`：定义参数，指定`name`和`default`
-  > 如果`<arg>`放在最外层，是定义这个`.launch`文件的参数，如果是放在`<include>`里面，则是将参数传入上层`.launch`文件。可以用`$(arg name)`来解码该参数的值。
+  - `<arg name="" default="">`： `<include>` 标签中可以添加 `<arg>` 参数，指定参数名称 `name` 和默认值 `default` 作为参数，这里的参数将会传进 `<include>` 所指定的 `.launch` 文件。
+- `<arg name="" default="">`：定义参数，指定 `name` 和 `default`
+  > 如果 `<arg>` 放在最外层，是定义这个 `.launch` 文件的参数，如果是放在 `<include>` 里面，则是将参数传入上层 `.launch` 文件。可以用 `$(arg name)` 来解码该参数的值。
 - `<group>`：该标签用于定义命名空间，且用于加入 if 逻辑关系。
   - `<group ns="">`- 用于定义命名空间，防止节点命名冲突
-  - `<group if="">` / `<group unless="">` - 用于引入 if 逻辑关系，一般 if 后的值为 boolean 类型，`if`是当指定条件为**真**时执行，`unless`为当指定条件为**假**时执行。
+  - `<group if="">` / `<group unless="">` - 用于引入 if 逻辑关系，一般 if 后的值为 boolean 类型，`if` 是当指定条件为**真**时执行，`unless` 为当指定条件为**假**时执行。
 - `<remap from="旧话题" to="新话题">`：设置话题重映射，一般在节点标签内部定义。
 
 ## 问题列表
@@ -301,7 +301,7 @@ Launch 文件包含了节点的定义，和其他 Launch 文件（通过 include
 ### acados 安装失败
 
 1. 注意，在一般用户环境下安装即可，不需要用 root
-2. 参照[源库文档](https://docs.acados.org/installation/#linux-mac)安装，可以不用添加 optional parameter，我添加之后反倒安装不上 (报错是`~/acados/lib`找不到)
+2. 参照[源库文档](https://docs.acados.org/installation/#linux-mac)安装，可以不用添加 optional parameter，我添加之后反倒安装不上 (报错是 `~/acados/lib` 找不到)
 
 即：采用如下安装方法：
 
@@ -328,11 +328,11 @@ echo 'export ACADOS_SOURCE_DIR="/home/user/acados"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-注意环境变量里不能用`~`.
+注意环境变量里不能用 `~`.
 
-### `catkin_make`编译失败
+### `catkin_make` 编译失败
 
-（我全程是按着 bluerov2 给的步骤来运行的，除了上面标出的几处要更改的地方，这里已经运行到 bluerov2 仓库的`getting started`的最后一步）
+（我全程是按着 bluerov2 给的步骤来运行的，除了上面标出的几处要更改的地方，这里已经运行到 bluerov2 仓库的 `getting started` 的最后一步）
 
 #### 第一次报错
 
@@ -341,7 +341,7 @@ The program 'catkin_make' is currently not installed. You can install it by typi
 sudo apt install catkin
 ```
 
-然后在我`sudo apt install catkin`安装完之后，依然报错：
+然后在我 `sudo apt install catkin` 安装完之后，依然报错：
 
 ```
 Reading package lists... Done
@@ -364,7 +364,7 @@ E: Unable to correct problems, you have held broken packages.
 source /opt/ros/noetic/setup.bash
 ```
 
-（可以考虑将这句命令加入至`~/.bashrc`中：）
+（可以考虑将这句命令加入至 `~/.bashrc` 中：）
 
 ```sh
 echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
@@ -435,7 +435,7 @@ sudo apt install ros-noetic-visualization-msgs
 
 （安了好多奇奇怪怪的依赖，安到后面不想记了）
 
-### `sudo rosdep init`运行失败
+### `sudo rosdep init` 运行失败
 
 报错信息：
 
@@ -446,7 +446,7 @@ ERROR: unable to process source [https://raw.githubusercontent.com/ros/rosdistro
     <urlopen error [Errno 111] Connection refused> (https://raw.githubusercontent.com/ros/rosdistro/master/rosdep/osx-homebrew.yaml)
 ```
 
-错误原因：githubusercontent 这个网站已经被墙了，无法连接，所以解决方法就是找到其镜像文件，从镜像源下载，具体解决方法参考[ref](https://blog.csdn.net/XCCCCZ/article/details/131756867)
+错误原因：githubusercontent 这个网站已经被墙了，无法连接，所以解决方法就是找到其镜像文件，从镜像源下载，具体解决方法参考 [ref](https://blog.csdn.net/XCCCCZ/article/details/131756867)
 
 看完这篇文章后，我用了这个解决方法成功解决问题：
 
@@ -475,7 +475,7 @@ export LIBGL_ALWAYS_SOFTWARE=1
 
 :::
 
-原因在于读取不到`libgpAsEs e.so`文件，方法是把`/path/to/acados/lib`添加进环境变量`$LD_LIBRARY_PATH`中：
+原因在于读取不到 `libgpAsEs e.so` 文件，方法是把 `/path/to/acados/lib` 添加进环境变量 `$LD_LIBRARY_PATH` 中：
 
 ```shell
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/path/to/acados/lib

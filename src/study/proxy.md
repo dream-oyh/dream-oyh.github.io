@@ -105,7 +105,7 @@ sudo vim /etc/default/v2raya
 V2RAYA_V2RAY_BIN=/usr/local/v2ray-core/v2ray
 V2RAYA_V2RAY_CONFDIR=/usr/local/v2ray-core
 ```
-> 这里通过更改`V2RAYA_ADDRESS`，能修改 v2rayA 网页端的部署地址。默认是 `127.0.0.1:2017`
+> 这里通过更改 `V2RAYA_ADDRESS`，能修改 v2rayA 网页端的部署地址。默认是 `127.0.0.1:2017`
 
 确保 iPv6 正常启用：
 
@@ -149,7 +149,7 @@ systemctl status v2raya
 
 ### 问题列表
 
-- 阿里云内部服务器`curl localhost:2017`可以访问 2017 端口，且安全组配置完好，但是外部无法进入。
+- 阿里云内部服务器 `curl localhost:2017` 可以访问 2017 端口，且安全组配置完好，但是外部无法进入。
 
 原因：阿里云服务器设有内置防火墙（真坑啊。。），需要让内部防火墙允许 2017 端口使用。建议把内置防火墙直接关闭，[指路](../code/aliyun.md#问题列表)
 

@@ -6,7 +6,7 @@ tag: Linux
 
 # Linux
 
-我对 Linux 的了解不深，甚至可以说只知道`sudo`在命令行提权，其他都没有做很深入的了解，目前我电脑上搭载的是 win 和 kubuntu 的双系统，之前在安装正统 ubuntu 的时候出现了极大的困难（读取不到显卡导致屏幕亮度无法调暗，极其影响使用体验）最后在朋友的帮助下安装了`kubuntu`。但是由于之前只分配了 40G 的内存，现在 linux 存储告急，以扩容为契机，我准备系统学习一下 linux 操作系统，所以也就新增了这个版块。
+我对 Linux 的了解不深，甚至可以说只知道 `sudo` 在命令行提权，其他都没有做很深入的了解，目前我电脑上搭载的是 win 和 kubuntu 的双系统，之前在安装正统 ubuntu 的时候出现了极大的困难（读取不到显卡导致屏幕亮度无法调暗，极其影响使用体验）最后在朋友的帮助下安装了 `kubuntu`。但是由于之前只分配了 40G 的内存，现在 linux 存储告急，以扩容为契机，我准备系统学习一下 linux 操作系统，所以也就新增了这个版块。
 
 2025-06，进入博士生涯，在自己台式机上重新安装的 Ubuntu，但是对存储的分配还是很迷惑，不过这次给的空间够大，好用的。这次对这个文档重新进行了整理，了解的更深入了
 
@@ -46,12 +46,12 @@ fdisk -l # 列出所有已格式化的分区
 
 ### ubuntu 双系统安装
 
-- [官网](https://cn.ubuntu.com/download/desktop)安装镜像文件，这没啥好说的，推荐将 U 盘制作成[ventoy](https://www.ventoy.net/cn/index.html)，这样只需要把.iso 镜像文件拷入 U 盘即可，不需要额外格式化 U 盘，可以存放多个镜像，U 盘也能正常当存储盘使用
+- [官网](https://cn.ubuntu.com/download/desktop)安装镜像文件，这没啥好说的，推荐将 U 盘制作成 [ventoy](https://www.ventoy.net/cn/index.html)，这样只需要把.iso 镜像文件拷入 U 盘即可，不需要额外格式化 U 盘，可以存放多个镜像，U 盘也能正常当存储盘使用
 - 预留好磁盘分区，50G 以上
 - 插上 U 盘进入 BIOS，按照 U 盘启动，选择对应镜像，普通模式安装
-- 按照步骤进行即可，注意选择安装位置时要选择`somthing else`
+- 按照步骤进行即可，注意选择安装位置时要选择 `somthing else`
 - 主要是内存分区麻烦，我这里安装了好几遍都是因为内存分区设置错误
-  - 确认自己硬盘分区类型：进入 powershell，运行`get-disk`，看最后一列，确认自己硬盘分区是 GPT 还是 MBR
+  - 确认自己硬盘分区类型：进入 powershell，运行 `get-disk`，看最后一列，确认自己硬盘分区是 GPT 还是 MBR
   - 如果是 GPT 分区，自行参考[文档](https://blog.csdn.net/wyr1849089774/article/details/133387874)
   - 如果是 MDR 分区，也自行参考上述文档，注意最后的时候不需要选择“安装启动引导盘的设备”选项
 
@@ -73,11 +73,11 @@ fdisk -l # 列出所有已格式化的分区
 sudo gedit /boot/grub/grub.cfg
 ```
 
-将`set_default="0"` 修改为`set_default="2"`即可
+将 `set_default="0"` 修改为 `set_default="2"` 即可
 
 #### NVIDIA 驱动安装
 
-进入 Software & Update，进入 Additional Drivers，选择 NVIDIA 的第一个驱动，右下角点击 `apply changes`即可。
+进入 Software & Update，进入 Additional Drivers，选择 NVIDIA 的第一个驱动，右下角点击 `apply changes` 即可。
 
 - 如果没有出现英伟达驱动，是因为 nouveau 启用和英伟达冲突，关闭方法如下
   - `sudo vim /etc/modprobe.d/blacklist.conf` 并在文件最后添加
@@ -116,7 +116,7 @@ sudo chown -R username path
 
 WSL 默认在 C 盘存储，很占位置，准备把存储路径移动到 D 盘。
 
-迁移前请先手动保存`~/.bashrc`文件，导入新路径后，该文件会被重置。
+迁移前请先手动保存 `~/.bashrc` 文件，导入新路径后，该文件会被重置。
 
 迁移过程：
 
@@ -128,6 +128,6 @@ WSL 默认在 C 盘存储，很占位置，准备把存储路径移动到 D 盘�
 6. 设为默认的：`wsl --set-default Ubuntu`
 7. 验证是否成功：`wsl`
 
-移动之后终端会新建一个名叫`Ubuntu`的启动项，可以将原`Ubuntu 22.04 LST`的启动项删除。除此之外，可以在`~/.bashrc`中加入`cd /home/<usrname>`，默认使用原用户名登录（这里应该有更正式的改法，我这个属于歪门邪道了）
+移动之后终端会新建一个名叫 `Ubuntu` 的启动项，可以将原 `Ubuntu 22.04 LST` 的启动项删除。除此之外，可以在 `~/.bashrc` 中加入 `cd /home/<usrname>`，默认使用原用户名登录（这里应该有更正式的改法，我这个属于歪门邪道了）
 
-重新打开 wsl 后，我的 ros 无法启动，检查后发现 ros 等一系列`~/.bashrc`的环境变量不见了，**建议在迁移系统前额外手动保存一下`~/.bashrc`文件**。
+重新打开 wsl 后，我的 ros 无法启动，检查后发现 ros 等一系列 `~/.bashrc` 的环境变量不见了，**建议在迁移系统前额外手动保存一下 `~/.bashrc` 文件**。

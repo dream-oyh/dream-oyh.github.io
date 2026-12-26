@@ -11,9 +11,9 @@ tag: index
 
 ## 主题变迁
 
-`2022-07-26` 我第一次搭建此博客时，采用的是[vuepress2 提供的默认主题](https://v2.vuepress.vuejs.org/)，但默认主题功能少，并且存在较多 bug，最后博客逐渐停更。
+`2022-07-26` 我第一次搭建此博客时，采用的是 [vuepress2 提供的默认主题](https://v2.vuepress.vuejs.org/)，但默认主题功能少，并且存在较多 bug，最后博客逐渐停更。
 
-`2024-02-15` 我受朋友启发，将博客主题修改为[vuepress-theme-hope](https://theme-hope.vuejs.press/zh/)，该主题相较于默认主题提供了更多可选的扩展包，功能性强；并且顺便优化和完善了博客的文档结构。
+`2024-02-15` 我受朋友启发，将博客主题修改为 [vuepress-theme-hope](https://theme-hope.vuejs.press/zh/)，该主题相较于默认主题提供了更多可选的扩展包，功能性强；并且顺便优化和完善了博客的文档结构。
 
 ## 基本信息
 

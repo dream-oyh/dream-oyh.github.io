@@ -8,7 +8,7 @@ Linux：
 
 有桌面端的用户可以直接去 github 下载使用，下面是对于服务器无桌面交互界面的安装介绍：
 
-官方给的安装`bash <(curl -L -s https://install.direct/go.sh)`已经过时了，运行之后会报错：
+官方给的安装 `bash <(curl -L -s https://install.direct/go.sh)` 已经过时了，运行之后会报错：
 
 ```sh
 ERROR: This script has been DISCARDED, please switch to fhs-install-v2ray project.
@@ -26,7 +26,7 @@ sudo snap install v2ray-core
 
 ## Config
 
-可以考虑现在 win 上配好机场，然后再拷贝配置文件到服务器的`/root/config.json`中。
+可以考虑现在 win 上配好机场，然后再拷贝配置文件到服务器的 `/root/config.json` 中。
 
 ```sh
 vim /root/config.json # 编辑config.json文件

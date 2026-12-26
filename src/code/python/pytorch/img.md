@@ -17,7 +17,7 @@
 ::: warning 评价
 一个很有新意的想法，利用 latex 画图很有意思，效果也很好，但是 python 核心函数写的依托答辩。。。必要时需要更改核心函数来优化体验。
 
-该程序可以用于科研绘图，但是对于学习过程还是不那么直观，更为直观的可以参考[netron 工作流](#netron-工作流)
+该程序可以用于科研绘图，但是对于学习过程还是不那么直观，更为直观的可以参考 [netron 工作流](#netron-工作流)
 :::
 
 ### Getting started
@@ -29,7 +29,7 @@
 
 - clone 项目
 
-> 这个可视化工具需要将整个项目 clone 下来才可以使用，他的核心代码是`pycore.tikzeng`，一般构建网络都在`pyexamples`这个文件夹中构建。
+> 这个可视化工具需要将整个项目 clone 下来才可以使用，他的核心代码是 `pycore.tikzeng`，一般构建网络都在 `pyexamples` 这个文件夹中构建。
 
 ```sh
 git clone git@github.com:HarisIqbal88/PlotNeuralNet.git
@@ -38,7 +38,7 @@ cd PlotNeuralNet
 
 - 执行示例
 
-> 注意要在`PlotNeuralNet`中打开文件夹。
+> 注意要在 `PlotNeuralNet` 中打开文件夹。
 
 ```sh
 cd pyexamples/
@@ -46,9 +46,9 @@ bash ../tikzmake.sh test_simple
 ```
 
 ::: details 报错：xdg-open: command not found on Win
-Github 原仓库中已经有[issue](https://github.com/HarisIqbal88/PlotNeuralNet/issues/98)
+Github 原仓库中已经有 [issue](https://github.com/HarisIqbal88/PlotNeuralNet/issues/98)
 
-我对`tikzmake.sh`中的代码进行了修改，修改后如下：
+我对 `tikzmake.sh` 中的代码进行了修改，修改后如下：
 
 ```sh
 python $1.py
@@ -70,7 +70,7 @@ fi
 
 ### Modify
 
-本项目从本质上来说是用 latex 写的，所以可以通过 shell 控制 tex 文件，进入`/pycore/tikzeng.py`文件，修改`to_generate()`函数。
+本项目从本质上来说是用 latex 写的，所以可以通过 shell 控制 tex 文件，进入 `/pycore/tikzeng.py` 文件，修改 `to_generate()` 函数。
 
 ```python
 def to_generate(arch, pathname="file.tex"):
@@ -91,7 +91,7 @@ def to_generate(arch, pathname="file.tex"):
 
 ### Usage
 
-clone 项目后，一般在`pyexamples`文件夹中构建 python 程序并构建网络，其一般结构为：
+clone 项目后，一般在 `pyexamples` 文件夹中构建 python 程序并构建网络，其一般结构为：
 
 ```python
 import sys
@@ -117,11 +117,11 @@ if __name__ == '__main__':
     main()
 ```
 
-- `to_head("..")`用于返回到`PlotNeuralNet`主目录。如果 python 程序不是在`pyexamples`文件夹下直接创建的，而是又创了一个子文件夹，那需要返回两次上级目录。
-- `to_cor()`用于定义颜色地图
+- `to_head("..")` 用于返回到 `PlotNeuralNet` 主目录。如果 python 程序不是在 `pyexamples` 文件夹下直接创建的，而是又创了一个子文件夹，那需要返回两次上级目录。
+- `to_cor()` 用于定义颜色地图
 - `to_begin()` 开始构建网络模型
 - `to_end()` 结束构建网络模型
-- `to_generate()` 产生`.tex`文件，渲染出最终的 pdf
+- `to_generate()` 产生 `.tex` 文件，渲染出最终的 pdf
 - `to_input()` 定义输入图片
   - `pathfile` 输入图片的路径
   - `to` 图片显示位置（相对于\*-west 进行左偏移 3 个单位）
@@ -152,12 +152,12 @@ def to_Conv(
 - `n_filer` 该模块显示出（仅数字）的 C（通道数）
 - `offset` 卷积层的偏移量 (x,y,z) 按照右手系坐标分别设置偏移量
 - `to` 起始位置，默认是 (0,0,0)，也可以设置相对于不同模块的方向
-  - `"(<模块名称>-east)"`最常见，原模块右侧中心点对齐新模块左侧中心点
-  - `"(<模块名称>-west)"`原模块左侧中心点，对齐新模块左侧中心点
+  - `"(<模块名称>-east)"` 最常见，原模块右侧中心点对齐新模块左侧中心点
+  - `"(<模块名称>-west)"` 原模块左侧中心点，对齐新模块左侧中心点
   - `"(<模块名称>-north)"` 原模块上方中心点，对齐新模块左侧中心点
   - `"(<模块名称>-south)"` 原模块下方中心点，对齐新模块左侧中心点
-  - `"(<模块名称>-near)"`原模块前侧中心点，对齐新模块左侧中心点
-  - `"(<模块名称>-far)"`原模块后侧中心点，对齐新模块左侧中心点
+  - `"(<模块名称>-near)"` 原模块前侧中心点，对齐新模块左侧中心点
+  - `"(<模块名称>-far)"` 原模块后侧中心点，对齐新模块左侧中心点
 - `width` 卷积层宽度（模块显示长度）
 - `height` 卷积层高度（模块显示长度）
 - `depth` 卷积层深度（模块显示长度）
@@ -190,7 +190,7 @@ def to_ConvConvRelu(
 
 ![](https://github.com/dream-oyh/dream-oyh.github.io/blob/images/Python_pytorch/convconvrelu.png?raw=false)
 
-> 注意这里的`n_filer`和`width`都用的是`tuple`结构，用来表示两层卷积层各有多宽。
+> 注意这里的 `n_filer` 和 `width` 都用的是 `tuple` 结构，用来表示两层卷积层各有多宽。
 
 #### 计算符号
 
@@ -198,7 +198,7 @@ def to_ConvConvRelu(
 def to_Sum(name, offset="(0,0,0)", to="(0,0,0)", radius=2.5, opacity=0.6, logo="$+$"):
 ```
 
-可以画出求和符号，其中 `radius`定义了操作符半径，`opacity`定义透明度，`logo`定义符号（需要用 latex 的数学公式写，记得两边带美元符号），如果输入乘法就需要`logo="$\times $"`
+可以画出求和符号，其中 `radius` 定义了操作符半径，`opacity` 定义透明度，`logo` 定义符号（需要用 latex 的数学公式写，记得两边带美元符号），如果输入乘法就需要 `logo="$\times $"`
 
 #### 连接线
 
@@ -206,20 +206,20 @@ def to_Sum(name, offset="(0,0,0)", to="(0,0,0)", radius=2.5, opacity=0.6, logo="
 def to_connection(of, to)
 ```
 
-`of`输入连接线起始层的`name`，`to`输入连接线的终了层的`name`，能画出一条从起始层右侧中心点到终了层左侧中心点的箭头。
+`of` 输入连接线起始层的 `name`，`to` 输入连接线的终了层的 `name`，能画出一条从起始层右侧中心点到终了层左侧中心点的箭头。
 
 ```python
 def to_skip(of,to,pos=1.25)
 ```
 
-该函数定义了折线，从`of`的右上边中心点指向`to`的上方中心点，`pos`可以调整偏移量，一般为正数 ~~（你要不试试负数，会很抽象）~~
+该函数定义了折线，从 `of` 的右上边中心点指向 `to` 的上方中心点，`pos` 可以调整偏移量，一般为正数 ~~（你要不试试负数，会很抽象）~~
 
 #### 其他模块
 
 以下所描述的模块，与卷积模块的参数几乎一致，只是颜色发生改变，现将各模块的生成函数名罗列如下。
 
-- `to_Pool()` 池化层，多了`opacity=0.5`修改透明度参数
-- `to_UnPool()` 反池化，也有`opacity`参数
+- `to_Pool()` 池化层，多了 `opacity=0.5` 修改透明度参数
+- `to_UnPool()` 反池化，也有 `opacity` 参数
 - `to_ConvRes()` 残差层
 - `to_ConvSoftMax()` 卷积+Softmax 层
 - `to_SoftMax()` Softmax 层
@@ -252,9 +252,9 @@ with torch.no_grad():
 
 ### 导入 Netron
 
-将`.onnx`模型导入[netron](https://netron.app/)，即可生成模型框图。
+将 `.onnx` 模型导入 [netron](https://netron.app/)，即可生成模型框图。
 
-此处以`LeNet`模型为例，导入 netron 后效果图如下：
+此处以 `LeNet` 模型为例，导入 netron 后效果图如下：
 
 ![](https://github.com/dream-oyh/dream-oyh.github.io/blob/images/Python_pytorch/LeNet.png?raw=false)
 

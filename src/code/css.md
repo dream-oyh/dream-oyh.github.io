@@ -13,27 +13,27 @@ icon: css
 
 - <switText text1="background-color" text2="背景颜色"/>
 - <switText text1="padding" text2="内边距"/> 可以填 1/2/4 个参数。
-  可以用`padding-top/right/bottom/left`单独设置某一边的内边距
+  可以用 `padding-top/right/bottom/left` 单独设置某一边的内边距
   - 填 1 个参数代表四周均按照 padding 值作为内边距
   - 2 个参数分别按顺序代表上下和左右
   - 4 个参数分别按顺序代表上右下左
 - <switText text1="margin" text2="外边距"/>  
-  容器对外边距，与padding同理。
+  容器对外边距，与 padding 同理。
 
 ## 布局方式
 
 每一个组件都有对内和对外的布局方式。css 用 `display` 参数指定布局方式。
 
 - <switText text1="block" text2="块状布局"/> 
-  `div`容器默认是块状布局，块状布局要求组件竖向排列，而不能横向排列
+  `div` 容器默认是块状布局，块状布局要求组件竖向排列，而不能横向排列
 - <switText text1="inline" text2="行内布局"/> 
   `p`, `span` 等文字属性标签默认是行内布局，可以横向排列
 - <switText text1="flex" text2="弹性盒布局"/> 
-  任何一个容器都可以指定为 Flex 布局。容器默认存在两根轴：水平的主轴（main axis）和垂直的交叉轴（cross axis），是现在用得比较多的属性，可以根据`justify-content`和`align-items`两个属性设置弹性盒内主轴和副轴的对齐方式
+  任何一个容器都可以指定为 Flex 布局。容器默认存在两根轴：水平的主轴（main axis）和垂直的交叉轴（cross axis），是现在用得比较多的属性，可以根据 `justify-content` 和 `align-items` 两个属性设置弹性盒内主轴和副轴的对齐方式
 - <switText text1="inline-block" text2="组合式布局"/> 
   前者规定了该标签对外显示出 inline 布局属性，而内部元素按照 block 元素进行排列，同理也有 inline-flex 等
 - <switText text1="grid" text2="网格布局"/> 
-  网格布局顾名思义，可以用`grid-template-columns`和`grid-template-rows`指定表格列数，一般可以写成`repeat(auto-fill, minmax(180px, 1fr))`，表示由页面自动确定排列个数，但是其中组件的最小宽度不低于 180px，最大不超过一列的宽度。
+  网格布局顾名思义，可以用 `grid-template-columns` 和 `grid-template-rows` 指定表格列数，一般可以写成 `repeat(auto-fill, minmax(180px, 1fr))`，表示由页面自动确定排列个数，但是其中组件的最小宽度不低于 180px，最大不超过一列的宽度。
   - `gap` 属性能够定义网格布局内元素之间的间距
 
 ## 常用基础组件设置

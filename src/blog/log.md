@@ -12,13 +12,13 @@ tag: 日志
 
 ## 2024/02/16
 
-- 新增*shell*内容
+- 新增 *shell* 内容
 
 ## 2024/02/15
 
 - 为*编程*板块添加图标
-- 优化*English*板块文章结构
-- 优化*latex*板块，以适应新主题的 katex 新编译引擎
+- 优化 *English* 板块文章结构
+- 优化 *latex* 板块，以适应新主题的 katex 新编译引擎
 - 更新*正则表达式*内容
 
 ## 2024/02/14
@@ -28,11 +28,11 @@ tag: 日志
 
 ## 2024/02/09
 
-更新[Pandas](/code/python/pandas.md)笔记
+更新 [Pandas](/code/python/pandas.md) 笔记
 
 ## 2024/02/07
 
-更新[Seaborn](/code/python/Seaborn.md)绘图库笔记
+更新 [Seaborn](/code/python/Seaborn.md) 绘图库笔记
 
 ## 2024/02/06
 
@@ -40,7 +40,7 @@ tag: 日志
 
 ## 2024/02/05
 
-更新[Git](/code/git.md)内容，“畅游提交树”学习完毕。
+更新 [Git](/code/git.md) 内容，“畅游提交树”学习完毕。
 
 ## 2024/02/04
 

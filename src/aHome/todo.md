@@ -16,8 +16,8 @@ icon: wancheng
 
 ::: tip 课外想做的
 
-- [ ] [dots.ocr](https://github.com/rednote-hilab/dots.ocr)部署
-- [ ] 英语能力提升，还是搭建语料库和生词本的事，然后多听[Luke's podcast](https://teacherluke.co.uk/)练听力和口语
+- [ ] [dots.ocr](https://github.com/rednote-hilab/dots.ocr) 部署
+- [ ] 英语能力提升，还是搭建语料库和生词本的事，然后多听 [Luke's podcast](https://teacherluke.co.uk/) 练听力和口语
 
 :::
 

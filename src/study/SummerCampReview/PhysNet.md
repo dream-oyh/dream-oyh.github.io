@@ -45,7 +45,7 @@ step3=>operation: [step3]
 s(right)->step1(right)->step2(right)->output1(right)->step3(right)->result(right)->en
 ```
 
-其中，`[step1]`和`[step2]`采用 3DCNN 网络来实现，相较于传统方法考虑到了时间上下文特征。
+其中，`[step1]` 和 `[step2]` 采用 3DCNN 网络来实现，相较于传统方法考虑到了时间上下文特征。
 
 ![PhysNet 3DCNN Sturcture](/images/Study/PhysNet_structure.png)
 

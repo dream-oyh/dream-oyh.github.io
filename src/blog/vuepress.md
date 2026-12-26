@@ -25,7 +25,7 @@ git push -u -f origin images
 
 `origin` 可自行编辑，ssh 地址优先于 https 地址
 
-这里需要用`-f`进行强制覆盖，`origin`应与上文中仓库名称相同
+这里需要用 `-f` 进行强制覆盖，`origin` 应与上文中仓库名称相同
 
 ## 博客部署及源码上传
 
@@ -51,9 +51,9 @@ cd -
 
 ## “weak map key”错误信息
 
-原因：使用了`</font>`等未知 html 标签以及一些自定义组件标签。
+原因：使用了 `</font>` 等未知 html 标签以及一些自定义组件标签。
 
-`</font>`改用`</text>`标签之后即可正常使用
+`</font>` 改用 `</text>` 标签之后即可正常使用
 
 错误代码如下：
 
@@ -96,7 +96,7 @@ TypeError: Invalid value used as weak map key
 
 <Badge text="step3" />
 
-绘制完成后，点击右下角`export`，生成 html 文件
+绘制完成后，点击右下角 `export`，生成 html 文件
 
 <Badge text="step4" />
 
@@ -122,10 +122,10 @@ TypeError: Invalid value used as weak map key
 
 ## 转移 Blog 本地文件至 Ubuntu
 
-由于之前在本地搭建了 Blog，现在若需要在 Ubuntu 系统上编辑时，需要调整 `node.js`版本，具体步骤如下：
+由于之前在本地搭建了 Blog，现在若需要在 Ubuntu 系统上编辑时，需要调整 `node.js` 版本，具体步骤如下：
 
-1. 先删除本地文件内`node_modules`文件夹
-2. 执行`npm i`重新安装即可。
+1. 先删除本地文件内 `node_modules` 文件夹
+2. 执行 `npm i` 重新安装即可。
 
 ## npm 配置镜像源
 
@@ -145,19 +145,19 @@ npm config set registry https://registry.npmjs.org
 
 <Badge text="未解决！"/>
 
-参照官方文档配置 Waline 评论插件后，出现了`failed to fetch`报错，在检查 Vercel 服务器，LeanCloud 数据存储服务的配置后，均未发现与官方文档配置不一致之处，还未找到原因。
+参照官方文档配置 Waline 评论插件后，出现了 `failed to fetch` 报错，在检查 Vercel 服务器，LeanCloud 数据存储服务的配置后，均未发现与官方文档配置不一致之处，还未找到原因。
 
-因此本博客的评论区配置转用`Giscus`方案，方便易用，具体步骤可以参考[官方文档](https://plugin-comment2.vuejs.press/zh/guide/giscus.html)。
+因此本博客的评论区配置转用 `Giscus` 方案，方便易用，具体步骤可以参考[官方文档](https://plugin-comment2.vuejs.press/zh/guide/giscus.html)。
 
 ## 博客部署至 Cloudflare Pages
 
 先将渲染后的博客静态文件上传至 github repo（仓库名不重要）的 main 分支（其他分支也行）
 
-打开[pages.dev](https://pages.cloudflare.com/)，用邮箱注册帐号并登陆。进入平台后，依照提示选择绑定 github 帐号，链接到仓库的 main 分支（也就是你存放的分支）。按照个人喜好定义`Project name`，比如本博客是`dream-oyh`，生成的域名会显示在下方，有关`build`的选项可以不选，直接点击`Save and deploy`即可完成。
+打开 [pages.dev](https://pages.cloudflare.com/)，用邮箱注册帐号并登陆。进入平台后，依照提示选择绑定 github 帐号，链接到仓库的 main 分支（也就是你存放的分支）。按照个人喜好定义 `Project name`，比如本博客是 `dream-oyh`，生成的域名会显示在下方，有关 `build` 的选项可以不选，直接点击 `Save and deploy` 即可完成。
 
 ## 博客访客数据分析-Google Analytics
 
-利用 Google Analytics 提供的服务分析网页数据。直接进[ 官网操作 ](https://analytics.google.com/analytics/web/)，按照提示填写账号和媒体资源，最后填写博客域名，Google 会给出一段 html 代码，将其加入`config.ts`的`head`中即可，代码如下：
+利用 Google Analytics 提供的服务分析网页数据。直接进[ 官网操作 ](https://analytics.google.com/analytics/web/)，按照提示填写账号和媒体资源，最后填写博客域名，Google 会给出一段 html 代码，将其加入 `config.ts` 的 `head` 中即可，代码如下：
 
 ```ts
 head:[
