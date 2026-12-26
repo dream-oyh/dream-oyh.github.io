@@ -1,5 +1,90 @@
 [
   {
+    "name": "Sign of the Times",
+    "slot": "sign-of-the-times",
+    "album": "Harry Styles",
+    "artist": "Harry Styles",
+    "scores": {
+      "melody": 9.3,
+      "production": 9,
+      "narrative": 8.6,
+      "vibe": 9
+    },
+    "tags": [
+      "奔赴",
+      "生命"
+    ]
+  },
+  {
+    "name": "Under the snow",
+    "slot": "under-the-snow",
+    "album": "Under the snow",
+    "artist": "Zebra",
+    "scores": {
+      "melody": 10,
+      "production": 8.5,
+      "narrative": 10,
+      "vibe": 9.4
+    },
+    "tags": [
+      "冬日",
+      "奔赴",
+      "人生歌曲",
+      "生命"
+    ]
+  },
+  {
+    "name": "the cure",
+    "slot": "the-cure",
+    "album": "恋女何悲",
+    "artist": "Olivia Rodrigo",
+    "scores": {
+      "melody": 9.5,
+      "production": 9.6,
+      "narrative": 9.5,
+      "vibe": 9.7
+    },
+    "tags": [
+      "人生歌曲",
+      "分手",
+      "病"
+    ]
+  },
+  {
+    "name": "Killing the mood",
+    "slot": "killing-the-mood",
+    "album": "Cruel World...So it Ends",
+    "artist": "Holly Humberstone",
+    "scores": {
+      "melody": 8.5,
+      "production": 9.2,
+      "narrative": 8,
+      "vibe": 9.3
+    },
+    "tags": [
+      "爱情",
+      "奔赴"
+    ]
+  },
+  {
+    "name": "Happiness",
+    "slot": "happiness",
+    "album": "evermore",
+    "artist": "Taylor Swift",
+    "scores": {
+      "melody": 9,
+      "production": 8.6,
+      "narrative": 10,
+      "vibe": 9.3
+    },
+    "tags": [
+      "民谣",
+      "分手",
+      "冬日",
+      "人生歌曲"
+    ]
+  },
+  {
     "name": "Anything",
     "slot": "anything",
     "album": "Anything-EP",
@@ -11,13 +96,14 @@
       "vibe": 9.2
     },
     "tags": [
-      "爱情"
+      "爱情",
+      "奔赴"
     ]
   },
   {
     "name": "cigarette smoke (live)",
     "slot": "cigarette-smoke",
-    "album": "you seem pretty sad for a girl so in love",
+    "album": "恋女何悲",
     "artist": "Olivia Rodrigo",
     "scores": {
       "melody": 9,
