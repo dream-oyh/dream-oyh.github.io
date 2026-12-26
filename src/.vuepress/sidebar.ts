@@ -3,8 +3,8 @@ import { sidebar } from "vuepress-theme-hope";
 export default sidebar({
     "/code/": [
         {
-            text: "VLA",
-            prefix: "vla/",
+            text: "具身",
+            prefix: "embody/",
             children: "structure",
         },
         {
