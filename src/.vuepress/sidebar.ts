@@ -118,7 +118,7 @@ export default sidebar({
         },
         {
             text: "学校",
-            children: ["CSU.md", "fool.md"],
+            children: ["CSU.md", "fool.md", "baoyan.md"],
         },
         {
             text: "爱好&生活",
