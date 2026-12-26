@@ -25,7 +25,6 @@ icon: pipi2
 - [pi0.6](https://arxiv.org/abs/2511.14759)
 - [pi0.7](https://arxiv.org/abs/2604.15483)
 - [pi1](https://www.pi.website/blog/pi1)
-
 - pi0.5 和 pi0 的主要区别
     1. $\tau$ 的注入方式不一致
         1. pi0 的 tau 是通过三层 MLP 压缩成一个 embedding 向量后，拼在 action token 后面作为一个输入给到 action expert 的
