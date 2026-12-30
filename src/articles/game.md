@@ -38,7 +38,7 @@ icon: GamePadyouxishoubing
 - 回家了回家了回家了
 - 一代难度梯度的设计打钢魂打的我赏心悦目，打完 boss 是有正反馈的，跳跳乐是不用吃 tc 的小巧思的，泪城的美术是前无古人后无来者的
 - 出道即巅峰啊 team cherry
-- 开始听空洞的原声带了，制作太nb了
+- 开始听空洞的原声带了，制作太 nb 了
 
 </template>
 
@@ -79,10 +79,10 @@ icon: GamePadyouxishoubing
 
 <template #baba-is-you>
 
-- 童年神作，从初中absx就开始给我发破解版玩了
+- 童年神作，从初中 absx 就开始给我发破解版玩了
 - 本科的时候也断断续续捡起来玩过一会儿
-- 这一段受absx印象又开始推图了（买的正版这次），打算直接打通好了
-- 据说baba is you是图灵完备的，甚至可以拿来做扫雷，神了
+- 这一段受 absx 印象又开始推图了（买的正版这次），打算直接打通好了
+- 据说 baba is you 是图灵完备的，甚至可以拿来做扫雷，神了
 
 </template>
 </gameTable>
