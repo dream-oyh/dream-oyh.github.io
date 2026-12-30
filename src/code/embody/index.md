@@ -4,7 +4,27 @@ icon: code
 
 # 具身
 
-## VLA
+## 采训推 infra
 
-- 已经是过去的东西了，罪恶之源
-- 但是为了填充自己的意义感，还是写点东西以做记录吧
+![采训推 infra 示意图](/images/pasted-image-20261230-134338-591-1d7b33.png)
+
+> 很工程的事情，但是一套数据闭环管线确实是能切实提效的
+
+- 数据平台标准化
+- 训练平台标准化
+- 评测平台标准化->跨本体的模型评测
+
+![数据闭环验证](/images/pasted-image-20261230-134546-194-a9c930.png)
+
+## VLA / WAM
+
+- [pi 系列](./pi.md)
+    > 已经是过去式了
+- CoT-VLA(**ERVLA 为首**)
+- Ora [repo](https://github.com/ora-omni/ora-omni.github.io) [web](https://ora-omni.github.io/)
+
+## RUA （Robot Use Agent）
+
+- GPT 6 Astra 发布后，RUA 重新火了一波
+    > **个人评价**：效率太低了，最后落地肯定还是得靠 VLA or WAM，且完全依靠基模的能力，能力不在公司自己手上，而且最终 harness 一定会被基模吞掉。应该只是过渡期的权宜之策，会有更强大的解决方案
+- [PEAR](https://arxiv.org/abs/2611.18562)、[Neso](https://arxiv.org/abs/2612.02557)、[Fast-RUA](https://arxiv.org/abs/2612.06021) 的sim-to-real RL后训练方案
