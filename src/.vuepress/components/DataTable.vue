@@ -489,6 +489,111 @@ const getScoreClasses = (col: TableColumn<T>, row: T): Record<string, boolean> |
   word-break: break-word;
 }
 
+.dt-detail-cell :deep(h1),
+.dt-detail-cell :deep(h2),
+.dt-detail-cell :deep(h3),
+.dt-detail-cell :deep(h4) {
+  margin: 0.85rem 0 0.4rem !important;
+  padding: 0 !important;
+  border: none !important;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dt-detail-cell :deep(> :is(h1, h2, h3, h4):first-child) {
+  margin-top: 0.1rem !important;
+}
+
+/* H1：左侧主题色竖条 + 主题色胶囊底标（紧凑醒目） */
+.dt-detail-cell :deep(h1) {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--vp-c-accent);
+}
+
+.dt-detail-cell :deep(h1::before) {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 1.15em;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background-color: var(--vp-c-accent);
+}
+
+.dt-detail-cell :deep(h1 > .header-anchor) {
+  display: inline-block;
+  padding: 0.08rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--vp-c-accent-soft);
+  border: 1px solid var(--vp-c-accent);
+  border-color: color-mix(in srgb, var(--vp-c-accent) 32%, transparent);
+  color: var(--vp-c-accent);
+  line-height: 1.45;
+}
+
+/* H2：左侧主题色竖条 + 紧凑加粗正文色 */
+.dt-detail-cell :deep(h2) {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--vp-c-text);
+}
+
+.dt-detail-cell :deep(h2::before) {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background-color: var(--vp-c-accent);
+}
+
+/* H3：细竖条 + 主题色小号加粗 */
+.dt-detail-cell :deep(h3) {
+  padding: 0.05rem 0 0.05rem 0.5rem !important;
+  border-left: 2px solid var(--vp-c-accent) !important;
+  font-size: 0.84rem;
+  color: var(--vp-c-accent);
+}
+
+/* H4：底部虚线 + 轻量小标题 */
+.dt-detail-cell :deep(h4) {
+  padding: 0 0 0.2rem !important;
+  border-bottom: 1px dashed var(--vp-c-border) !important;
+  font-size: 0.8rem;
+  color: var(--vp-c-text-subtle, var(--vp-c-text));
+}
+
+.dt-detail-cell :deep(.header-anchor) {
+  color: inherit;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+.dt-detail-cell :deep(.header-anchor::before) {
+  display: none;
+}
+
+.dt-detail-cell :deep(table) {
+  margin: 0.55rem 0;
+}
+
+.dt-detail-cell :deep(figure) {
+  margin: 0.75rem 0;
+}
+
+.dt-detail-cell :deep(img) {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
 .dt-detail-cell :deep(p:first-child),
 .dt-detail-cell :deep(ul:first-child),
 .dt-detail-cell :deep(ol:first-child) {

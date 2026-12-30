@@ -118,61 +118,6 @@ const hasNote = (row: Paper): boolean => Boolean(slots[getSlotName(row)] || row.
   line-height: 1.45;
 }
 
-.paper-note-body :deep(h1),
-.paper-note-body :deep(h2),
-.paper-note-body :deep(h3),
-.paper-note-body :deep(h4) {
-  margin: 1rem 0 0.45rem !important;
-  padding: 0 !important;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.paper-note-body :deep(h3) {
-  padding: 0.1rem 0 0.1rem 0.6rem !important;
-  border: none !important;
-  border-left: 3px solid var(--vp-c-accent) !important;
-  font-size: 1rem;
-  color: var(--vp-c-accent);
-}
-
-.paper-note-body :deep(h4) {
-  padding: 0 0 0.25rem !important;
-  border: none !important;
-  border-bottom: 1px dashed var(--vp-c-border) !important;
-  font-size: 0.94rem;
-  color: var(--vp-c-text);
-}
-
-.paper-note-body :deep(table) {
-  margin: 0.55rem 0;
-}
-
-.paper-note-body :deep(.header-anchor) {
-  color: inherit;
-  text-decoration: none;
-  pointer-events: none;
-}
-
-.paper-note-body :deep(.header-anchor::before) {
-  display: none;
-}
-
-.paper-note-body :deep(figure) {
-  margin: 0.75rem 0;
-}
-
-.paper-note-body :deep(img) {
-  max-width: 100%;
-  border-radius: 6px;
-}
-
-.paper-note-body :deep(p:last-child),
-.paper-note-body :deep(ul:last-child),
-.paper-note-body :deep(ol:last-child) {
-  margin-bottom: 0;
-}
-
 .paper-no-note {
   margin: 0;
   color: var(--vp-c-text-mute, #888);

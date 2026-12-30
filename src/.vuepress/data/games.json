@@ -1,5 +1,13 @@
 [
   {
+    "name": "Baba is you",
+    "slot": "baba-is-you",
+    "status": "游玩中",
+    "category": [
+      "知识锁"
+    ]
+  },
+  {
     "name": "茶杯头",
     "slot": "cuphead",
     "status": "游玩中",
