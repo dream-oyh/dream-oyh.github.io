@@ -30,7 +30,7 @@ icon: code
 
 ### 前期
 
-> 淹没在历史的车辙印里咯
+> 扫进历史的垃圾堆里咯
 
 - Agent as Policy（[ASPIRE](https://arxiv.org/abs/2607.00272)）
 - Code as Policy
